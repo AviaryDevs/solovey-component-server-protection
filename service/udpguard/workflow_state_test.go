@@ -1,6 +1,6 @@
 package udpguard
 
-import protectiondata "github.com/MalenkiySolovey/solovey-component-server-protection/service/durable"
+import protectiondata "github.com/AviaryDevs/solovey-component-server-protection/service/durable"
 
 import (
 	"slices"
@@ -8,9 +8,9 @@ import (
 	"testing"
 	"time"
 
-	protectionfirewall "github.com/MalenkiySolovey/solovey-component-server-protection/service/firewall"
-	protectionoperations "github.com/MalenkiySolovey/solovey-component-server-protection/service/operations"
-	hostresources "github.com/MalenkiySolovey/solovey-host/componenthost/resources"
+	protectionfirewall "github.com/AviaryDevs/solovey-component-server-protection/service/firewall"
+	protectionoperations "github.com/AviaryDevs/solovey-component-server-protection/service/operations"
+	hostresources "github.com/AviaryDevs/solovey-host/componenthost/resources"
 )
 
 func TestPreviewProjectionIsAlwaysNotApplied(t *testing.T) {

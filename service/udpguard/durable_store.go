@@ -2,8 +2,8 @@ package udpguard
 
 import (
 	"context"
-	"github.com/MalenkiySolovey/solovey-component-server-protection/domain"
-	protectionrepository "github.com/MalenkiySolovey/solovey-component-server-protection/service/durable"
+	"github.com/AviaryDevs/solovey-component-server-protection/domain"
+	protectionrepository "github.com/AviaryDevs/solovey-component-server-protection/service/durable"
 )
 
 // StateRepository contains only the durable operations consumed by this owner.

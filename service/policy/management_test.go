@@ -6,8 +6,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/MalenkiySolovey/solovey-component-server-protection/domain"
-	hostresources "github.com/MalenkiySolovey/solovey-host/componenthost/resources"
+	"github.com/AviaryDevs/solovey-component-server-protection/domain"
+	hostresources "github.com/AviaryDevs/solovey-host/componenthost/resources"
 )
 
 func TestManagementGuardProtectsTrustedSourceAndLastRecoveryPath(t *testing.T) {

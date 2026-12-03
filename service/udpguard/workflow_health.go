@@ -5,10 +5,10 @@ import (
 	"errors"
 	"time"
 
-	protectionrepository "github.com/MalenkiySolovey/solovey-component-server-protection/service/durable"
-	protectionfirewall "github.com/MalenkiySolovey/solovey-component-server-protection/service/firewall"
-	protectionoperations "github.com/MalenkiySolovey/solovey-component-server-protection/service/operations"
-	componenthealth "github.com/MalenkiySolovey/solovey-host/componenthost/health"
+	protectionrepository "github.com/AviaryDevs/solovey-component-server-protection/service/durable"
+	protectionfirewall "github.com/AviaryDevs/solovey-component-server-protection/service/firewall"
+	protectionoperations "github.com/AviaryDevs/solovey-component-server-protection/service/operations"
+	componenthealth "github.com/AviaryDevs/solovey-host/componenthost/health"
 )
 
 func (c *Controller) verifyPostApplyHealth(ctx context.Context, expected UDPDirectGuardPlanV1, fence protectionfirewall.PostMutationHealthFence) (protectionfirewall.PostMutationHealthProof, error) {

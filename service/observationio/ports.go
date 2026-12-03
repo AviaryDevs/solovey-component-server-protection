@@ -8,10 +8,10 @@ import (
 	"net/netip"
 	"time"
 
-	"github.com/MalenkiySolovey/solovey-component-server-protection/domain"
-	"github.com/MalenkiySolovey/solovey-component-server-protection/service/events"
-	"github.com/MalenkiySolovey/solovey-component-server-protection/service/scoring"
-	"github.com/MalenkiySolovey/solovey-host/componenthost/publicsurface"
+	"github.com/AviaryDevs/solovey-component-server-protection/domain"
+	"github.com/AviaryDevs/solovey-component-server-protection/service/events"
+	"github.com/AviaryDevs/solovey-component-server-protection/service/scoring"
+	"github.com/AviaryDevs/solovey-host/componenthost/publicsurface"
 )
 
 var ErrScoreNotFound = errors.New("protection observation score not found")

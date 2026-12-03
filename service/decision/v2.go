@@ -6,8 +6,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/MalenkiySolovey/solovey-component-server-protection/domain"
-	"github.com/MalenkiySolovey/solovey-component-server-protection/service/scoring"
+	"github.com/AviaryDevs/solovey-component-server-protection/domain"
+	"github.com/AviaryDevs/solovey-component-server-protection/service/scoring"
 )
 
 // NormalizeScoreState produces a scoped, observe-only compatibility decision.

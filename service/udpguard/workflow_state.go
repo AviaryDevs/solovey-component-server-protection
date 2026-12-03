@@ -6,11 +6,11 @@ import (
 	"errors"
 	"strings"
 
-	protectionrepository "github.com/MalenkiySolovey/solovey-component-server-protection/service/durable"
-	protectionfirewall "github.com/MalenkiySolovey/solovey-component-server-protection/service/firewall"
-	protectionhelper "github.com/MalenkiySolovey/solovey-component-server-protection/service/helpercontract"
-	protectionoperations "github.com/MalenkiySolovey/solovey-component-server-protection/service/operations"
-	hostresources "github.com/MalenkiySolovey/solovey-host/componenthost/resources"
+	protectionrepository "github.com/AviaryDevs/solovey-component-server-protection/service/durable"
+	protectionfirewall "github.com/AviaryDevs/solovey-component-server-protection/service/firewall"
+	protectionhelper "github.com/AviaryDevs/solovey-component-server-protection/service/helpercontract"
+	protectionoperations "github.com/AviaryDevs/solovey-component-server-protection/service/operations"
+	hostresources "github.com/AviaryDevs/solovey-host/componenthost/resources"
 )
 
 func (c *Controller) resolvePlan(ctx context.Context, reference PlanReferenceV1, refresh bool) (UDPDirectGuardPlanV1, protectionfirewall.BaselineState, error) {

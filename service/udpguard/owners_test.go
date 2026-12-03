@@ -3,7 +3,7 @@ package udpguard
 import (
 	"testing"
 
-	protectionfirewall "github.com/MalenkiySolovey/solovey-component-server-protection/service/firewall"
+	protectionfirewall "github.com/AviaryDevs/solovey-component-server-protection/service/firewall"
 )
 
 func TestMissingProbeOrTransportRejectsBeforeBaselineAndState(t *testing.T) {

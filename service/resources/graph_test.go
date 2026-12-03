@@ -1,15 +1,15 @@
 package resources
 
 import (
-	"github.com/MalenkiySolovey/solovey-host/componenthost/deploymentidentity"
+	"github.com/AviaryDevs/solovey-host/componenthost/deploymentidentity"
 	"reflect"
 	"slices"
 	"strings"
 	"testing"
 	"time"
 
-	hostsurface "github.com/MalenkiySolovey/solovey-host/componenthost/hostsurface"
-	hostresources "github.com/MalenkiySolovey/solovey-host/componenthost/resources"
+	hostsurface "github.com/AviaryDevs/solovey-host/componenthost/hostsurface"
+	hostresources "github.com/AviaryDevs/solovey-host/componenthost/resources"
 )
 
 func TestLocalIdentityMetadataPreservesSocketOwnershipGraph(t *testing.T) {

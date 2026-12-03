@@ -5,8 +5,8 @@ import (
 	"strings"
 	"testing"
 
-	componenthealth "github.com/MalenkiySolovey/solovey-host/componenthost/health"
-	hostresources "github.com/MalenkiySolovey/solovey-host/componenthost/resources"
+	componenthealth "github.com/AviaryDevs/solovey-host/componenthost/health"
+	hostresources "github.com/AviaryDevs/solovey-host/componenthost/resources"
 )
 
 type fakeChecker struct{ calls []string }

@@ -5,9 +5,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/MalenkiySolovey/solovey-component-server-protection/domain"
-	protectionpolicy "github.com/MalenkiySolovey/solovey-component-server-protection/service/policy"
-	protectionresources "github.com/MalenkiySolovey/solovey-component-server-protection/service/resources"
+	"github.com/AviaryDevs/solovey-component-server-protection/domain"
+	protectionpolicy "github.com/AviaryDevs/solovey-component-server-protection/service/policy"
+	protectionresources "github.com/AviaryDevs/solovey-component-server-protection/service/resources"
 )
 
 const SNIPrereadActionMapDecisionV2 = "DOWNGRADE_ONLY"

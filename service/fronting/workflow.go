@@ -8,11 +8,11 @@ import (
 	"sort"
 	"time"
 
-	protectionrepository "github.com/MalenkiySolovey/solovey-component-server-protection/service/durable"
-	protectionhelper "github.com/MalenkiySolovey/solovey-component-server-protection/service/helpercontract"
-	protectionoperations "github.com/MalenkiySolovey/solovey-component-server-protection/service/operations"
-	componenthealth "github.com/MalenkiySolovey/solovey-host/componenthost/health"
-	hostresources "github.com/MalenkiySolovey/solovey-host/componenthost/resources"
+	protectionrepository "github.com/AviaryDevs/solovey-component-server-protection/service/durable"
+	protectionhelper "github.com/AviaryDevs/solovey-component-server-protection/service/helpercontract"
+	protectionoperations "github.com/AviaryDevs/solovey-component-server-protection/service/operations"
+	componenthealth "github.com/AviaryDevs/solovey-host/componenthost/health"
+	hostresources "github.com/AviaryDevs/solovey-host/componenthost/resources"
 )
 
 var (

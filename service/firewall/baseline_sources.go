@@ -2,10 +2,10 @@ package firewall
 
 import (
 	"context"
-	protectionresources "github.com/MalenkiySolovey/solovey-component-server-protection/service/resources"
-	"github.com/MalenkiySolovey/solovey-host/componenthost/fallbacktargets"
-	hostfacts "github.com/MalenkiySolovey/solovey-host/componenthost/hostsurface"
-	hostresources "github.com/MalenkiySolovey/solovey-host/componenthost/resources"
+	protectionresources "github.com/AviaryDevs/solovey-component-server-protection/service/resources"
+	"github.com/AviaryDevs/solovey-host/componenthost/fallbacktargets"
+	hostfacts "github.com/AviaryDevs/solovey-host/componenthost/hostsurface"
+	hostresources "github.com/AviaryDevs/solovey-host/componenthost/resources"
 	"time"
 )
 

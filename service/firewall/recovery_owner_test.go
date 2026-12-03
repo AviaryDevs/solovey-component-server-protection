@@ -3,8 +3,8 @@ package firewall
 import (
 	"testing"
 
-	"github.com/MalenkiySolovey/solovey-component-server-protection/service/durable"
-	"github.com/MalenkiySolovey/solovey-component-server-protection/service/operations"
+	"github.com/AviaryDevs/solovey-component-server-protection/service/durable"
+	"github.com/AviaryDevs/solovey-component-server-protection/service/operations"
 )
 
 func TestMissingRecoveryBundleOwnerRejectsBeforeRollback(t *testing.T) {

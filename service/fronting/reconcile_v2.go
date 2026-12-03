@@ -8,10 +8,10 @@ import (
 	"strings"
 	"time"
 
-	protectionrepository "github.com/MalenkiySolovey/solovey-component-server-protection/service/durable"
-	protectionoperations "github.com/MalenkiySolovey/solovey-component-server-protection/service/operations"
-	"github.com/MalenkiySolovey/solovey-host/componenthost/fallbacktargets"
-	hostresources "github.com/MalenkiySolovey/solovey-host/componenthost/resources"
+	protectionrepository "github.com/AviaryDevs/solovey-component-server-protection/service/durable"
+	protectionoperations "github.com/AviaryDevs/solovey-component-server-protection/service/operations"
+	"github.com/AviaryDevs/solovey-host/componenthost/fallbacktargets"
+	hostresources "github.com/AviaryDevs/solovey-host/componenthost/resources"
 )
 
 // V2Reconciler is the restart adapter for v2 records. The operations manager

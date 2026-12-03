@@ -5,10 +5,10 @@ import (
 	"sort"
 	"time"
 
-	protectionfirewall "github.com/MalenkiySolovey/solovey-component-server-protection/service/firewall"
-	protectionresources "github.com/MalenkiySolovey/solovey-component-server-protection/service/resources"
-	componenthealth "github.com/MalenkiySolovey/solovey-host/componenthost/health"
-	hostresources "github.com/MalenkiySolovey/solovey-host/componenthost/resources"
+	protectionfirewall "github.com/AviaryDevs/solovey-component-server-protection/service/firewall"
+	protectionresources "github.com/AviaryDevs/solovey-component-server-protection/service/resources"
+	componenthealth "github.com/AviaryDevs/solovey-host/componenthost/health"
+	hostresources "github.com/AviaryDevs/solovey-host/componenthost/resources"
 )
 
 type PlannerInput struct {

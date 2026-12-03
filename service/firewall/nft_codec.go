@@ -3,7 +3,7 @@ package firewall
 import (
 	"time"
 
-	networkintent "github.com/MalenkiySolovey/solovey-host/network/intent"
+	networkintent "github.com/AviaryDevs/solovey-host/network/intent"
 )
 
 // NFTCodec consumes typed intent and bounded candidate bytes. It owns syntax

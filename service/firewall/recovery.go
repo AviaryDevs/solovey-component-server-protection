@@ -4,9 +4,9 @@ import (
 	"context"
 	"errors"
 
-	protectionartifacts "github.com/MalenkiySolovey/solovey-component-server-protection/service/artifactcontract"
-	protectionrepository "github.com/MalenkiySolovey/solovey-component-server-protection/service/durable"
-	protectionoperations "github.com/MalenkiySolovey/solovey-component-server-protection/service/operations"
+	protectionartifacts "github.com/AviaryDevs/solovey-component-server-protection/service/artifactcontract"
+	protectionrepository "github.com/AviaryDevs/solovey-component-server-protection/service/durable"
+	protectionoperations "github.com/AviaryDevs/solovey-component-server-protection/service/operations"
 )
 
 // BackendRecovery resumes only the recorded rollback. It never repeats apply

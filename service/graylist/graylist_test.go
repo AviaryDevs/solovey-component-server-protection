@@ -9,10 +9,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/MalenkiySolovey/solovey-component-server-protection/domain"
-	protectionpolicy "github.com/MalenkiySolovey/solovey-component-server-protection/service/policy"
-	protectionresources "github.com/MalenkiySolovey/solovey-component-server-protection/service/resources"
-	protectionresponse "github.com/MalenkiySolovey/solovey-component-server-protection/service/response"
+	"github.com/AviaryDevs/solovey-component-server-protection/domain"
+	protectionpolicy "github.com/AviaryDevs/solovey-component-server-protection/service/policy"
+	protectionresources "github.com/AviaryDevs/solovey-component-server-protection/service/resources"
+	protectionresponse "github.com/AviaryDevs/solovey-component-server-protection/service/response"
 )
 
 func TestAdmissionExactScopeAttributionAndForbiddenInputs(t *testing.T) {

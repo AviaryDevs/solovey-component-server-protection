@@ -7,8 +7,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/MalenkiySolovey/solovey-component-server-protection/domain"
-	"github.com/MalenkiySolovey/solovey-component-server-protection/service/enforcement"
+	"github.com/AviaryDevs/solovey-component-server-protection/domain"
+	"github.com/AviaryDevs/solovey-component-server-protection/service/enforcement"
 )
 
 var actionTime = time.Unix(1000, 0).UTC()

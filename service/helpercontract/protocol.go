@@ -7,8 +7,8 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
-	hostfacts "github.com/MalenkiySolovey/solovey-host/componenthost/hostsurface"
-	wire "github.com/MalenkiySolovey/solovey-host/network/nftcontract"
+	hostfacts "github.com/AviaryDevs/solovey-host/componenthost/hostsurface"
+	wire "github.com/AviaryDevs/solovey-host/network/nftcontract"
 	"io"
 	"regexp"
 )

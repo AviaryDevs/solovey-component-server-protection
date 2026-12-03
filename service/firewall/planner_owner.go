@@ -1,8 +1,8 @@
 package firewall
 
 import (
-	networkintent "github.com/MalenkiySolovey/solovey-host/network/intent"
-	contract "github.com/MalenkiySolovey/solovey-host/network/planning"
+	networkintent "github.com/AviaryDevs/solovey-host/network/intent"
+	contract "github.com/AviaryDevs/solovey-host/network/planning"
 )
 
 // NetworkPlanner is the existing coordinator. The feature supplies typed

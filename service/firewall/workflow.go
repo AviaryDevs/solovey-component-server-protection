@@ -11,16 +11,16 @@ import (
 	"strings"
 	"time"
 
-	"github.com/MalenkiySolovey/solovey-component-server-protection/domain"
-	protectionrepository "github.com/MalenkiySolovey/solovey-component-server-protection/service/durable"
-	protectionhelper "github.com/MalenkiySolovey/solovey-component-server-protection/service/helpercontract"
-	protectionoperations "github.com/MalenkiySolovey/solovey-component-server-protection/service/operations"
-	protectionresources "github.com/MalenkiySolovey/solovey-component-server-protection/service/resources"
-	componenthealth "github.com/MalenkiySolovey/solovey-host/componenthost/health"
-	hostresources "github.com/MalenkiySolovey/solovey-host/componenthost/resources"
-	"github.com/MalenkiySolovey/solovey-host/hostref"
-	networkplan "github.com/MalenkiySolovey/solovey-host/network/planning"
-	operationcoordination "github.com/MalenkiySolovey/solovey-host/operationref"
+	"github.com/AviaryDevs/solovey-component-server-protection/domain"
+	protectionrepository "github.com/AviaryDevs/solovey-component-server-protection/service/durable"
+	protectionhelper "github.com/AviaryDevs/solovey-component-server-protection/service/helpercontract"
+	protectionoperations "github.com/AviaryDevs/solovey-component-server-protection/service/operations"
+	protectionresources "github.com/AviaryDevs/solovey-component-server-protection/service/resources"
+	componenthealth "github.com/AviaryDevs/solovey-host/componenthost/health"
+	hostresources "github.com/AviaryDevs/solovey-host/componenthost/resources"
+	"github.com/AviaryDevs/solovey-host/hostref"
+	networkplan "github.com/AviaryDevs/solovey-host/network/planning"
+	operationcoordination "github.com/AviaryDevs/solovey-host/operationref"
 )
 
 var (

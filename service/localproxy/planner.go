@@ -6,8 +6,8 @@ import (
 	"strings"
 	"time"
 
-	protectionrepository "github.com/MalenkiySolovey/solovey-component-server-protection/service/durable"
-	hostresources "github.com/MalenkiySolovey/solovey-host/componenthost/resources"
+	protectionrepository "github.com/AviaryDevs/solovey-component-server-protection/service/durable"
+	hostresources "github.com/AviaryDevs/solovey-host/componenthost/resources"
 )
 
 func (c *Controller) Status(ctx context.Context, refresh bool) (StatusV1, error) {

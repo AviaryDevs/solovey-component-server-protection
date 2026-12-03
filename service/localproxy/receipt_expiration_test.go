@@ -3,7 +3,7 @@ package localproxy
 import (
 	"testing"
 
-	protectionrepository "github.com/MalenkiySolovey/solovey-component-server-protection/service/durable"
+	protectionrepository "github.com/AviaryDevs/solovey-component-server-protection/service/durable"
 )
 
 func TestReceiptExpiredReceiptHasExplicitLocalProxyContractCode(t *testing.T) {

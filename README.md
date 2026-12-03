@@ -2,7 +2,7 @@
 
 Server Protection supplies the in-process protection policy, decision and workflow source used by Solovey. It includes management-connectivity guards, typed network intent construction, resource and revision checks, durable operation contracts, recovery planning, and the existing Vue contribution.
 
-The Go module is `github.com/MalenkiySolovey/solovey-component-server-protection`. Its public packages depend on the published Solovey Host contracts. Applications inject narrow durable storage, capability, observation, Planner, artifact, and runtime inspection ports. Missing or unknown authority remains unavailable; a feature policy cannot authorize itself.
+The Go module is `github.com/AviaryDevs/solovey-component-server-protection`. Its public packages depend on the published Solovey Host contracts. Applications inject narrow durable storage, capability, observation, Planner, artifact, and runtime inspection ports. Missing or unknown authority remains unavailable; a feature policy cannot authorize itself.
 
 Backend adapters retain authentication, SQLite/GORM transactions, schema materialization, backup/restore, installed executable validation and concrete runtime access. The existing Network Planner coordinates network resources and receipts. The privileged Broker retains execution and protected-root authority. The canonical manifest's `brokerplugin` declaration is composed with the application's trusted Broker adapter; this module does not supply an arbitrary command executor.
 

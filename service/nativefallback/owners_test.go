@@ -7,9 +7,9 @@ import (
 	"testing"
 	"time"
 
-	neutralfallback "github.com/MalenkiySolovey/solovey-host/componenthost/fallbacktargets"
-	hostresources "github.com/MalenkiySolovey/solovey-host/componenthost/resources"
-	corecontract "github.com/MalenkiySolovey/solovey-host/coreruntime/inboundcontrol"
+	neutralfallback "github.com/AviaryDevs/solovey-host/componenthost/fallbacktargets"
+	hostresources "github.com/AviaryDevs/solovey-host/componenthost/resources"
+	corecontract "github.com/AviaryDevs/solovey-host/coreruntime/inboundcontrol"
 )
 
 func ownerReferenceFixture() neutralfallback.FallbackTargetReferenceV2 {

@@ -11,13 +11,13 @@ import (
 	"strings"
 	"time"
 
-	"github.com/MalenkiySolovey/solovey-component-server-protection/domain"
-	"github.com/MalenkiySolovey/solovey-component-server-protection/service/enforcement"
-	protectionpolicy "github.com/MalenkiySolovey/solovey-component-server-protection/service/policy"
-	protectionresources "github.com/MalenkiySolovey/solovey-component-server-protection/service/resources"
-	hostresources "github.com/MalenkiySolovey/solovey-host/componenthost/resources"
+	"github.com/AviaryDevs/solovey-component-server-protection/domain"
+	"github.com/AviaryDevs/solovey-component-server-protection/service/enforcement"
+	protectionpolicy "github.com/AviaryDevs/solovey-component-server-protection/service/policy"
+	protectionresources "github.com/AviaryDevs/solovey-component-server-protection/service/resources"
+	hostresources "github.com/AviaryDevs/solovey-host/componenthost/resources"
 
-	networkintent "github.com/MalenkiySolovey/solovey-host/network/intent"
+	networkintent "github.com/AviaryDevs/solovey-host/network/intent"
 )
 
 type EndpointActionInput = enforcement.EndpointActionInput

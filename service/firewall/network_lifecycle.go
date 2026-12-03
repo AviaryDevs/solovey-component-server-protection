@@ -5,10 +5,10 @@ import (
 	"errors"
 	"strings"
 
-	repository "github.com/MalenkiySolovey/solovey-component-server-protection/service/durable"
-	operations "github.com/MalenkiySolovey/solovey-component-server-protection/service/operations"
-	networkplan "github.com/MalenkiySolovey/solovey-host/network/planning"
-	operationcoordination "github.com/MalenkiySolovey/solovey-host/operationref"
+	repository "github.com/AviaryDevs/solovey-component-server-protection/service/durable"
+	operations "github.com/AviaryDevs/solovey-component-server-protection/service/operations"
+	networkplan "github.com/AviaryDevs/solovey-host/network/planning"
+	operationcoordination "github.com/AviaryDevs/solovey-host/operationref"
 )
 
 // ProjectOperation reuses coordination envelopes over the existing durable owner row.

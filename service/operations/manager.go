@@ -16,7 +16,7 @@ import (
 	"sync"
 	"time"
 
-	protectionrepository "github.com/MalenkiySolovey/solovey-component-server-protection/service/durable"
+	protectionrepository "github.com/AviaryDevs/solovey-component-server-protection/service/durable"
 )
 
 const (

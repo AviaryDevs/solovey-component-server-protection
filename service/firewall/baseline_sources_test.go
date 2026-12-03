@@ -6,9 +6,9 @@ import (
 	"testing"
 	"time"
 
-	protectionresources "github.com/MalenkiySolovey/solovey-component-server-protection/service/resources"
-	hostfacts "github.com/MalenkiySolovey/solovey-host/componenthost/hostsurface"
-	hostresources "github.com/MalenkiySolovey/solovey-host/componenthost/resources"
+	protectionresources "github.com/AviaryDevs/solovey-component-server-protection/service/resources"
+	hostfacts "github.com/AviaryDevs/solovey-host/componenthost/hostsurface"
+	hostresources "github.com/AviaryDevs/solovey-host/componenthost/resources"
 )
 
 func TestMissingBaselineFactOwnerRejectsBeforeAnySourceOrStateRead(t *testing.T) {

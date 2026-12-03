@@ -5,7 +5,7 @@ import (
 	"slices"
 	"time"
 
-	"github.com/MalenkiySolovey/solovey-component-server-protection/domain"
+	"github.com/AviaryDevs/solovey-component-server-protection/domain"
 )
 
 var ErrSignalOutOfOrder = errors.New("signal_out_of_order")

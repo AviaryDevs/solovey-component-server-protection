@@ -5,11 +5,11 @@ import (
 	"encoding/json"
 	"errors"
 
-	"github.com/MalenkiySolovey/solovey-component-server-protection/domain"
-	repository "github.com/MalenkiySolovey/solovey-component-server-protection/service/durable"
-	protectionoperations "github.com/MalenkiySolovey/solovey-component-server-protection/service/operations"
-	neutralfallback "github.com/MalenkiySolovey/solovey-host/componenthost/fallbacktargets"
-	coreinboundcontrol "github.com/MalenkiySolovey/solovey-host/coreruntime/inboundcontrol"
+	"github.com/AviaryDevs/solovey-component-server-protection/domain"
+	repository "github.com/AviaryDevs/solovey-component-server-protection/service/durable"
+	protectionoperations "github.com/AviaryDevs/solovey-component-server-protection/service/operations"
+	neutralfallback "github.com/AviaryDevs/solovey-host/componenthost/fallbacktargets"
+	coreinboundcontrol "github.com/AviaryDevs/solovey-host/coreruntime/inboundcontrol"
 )
 
 // Reconcile implements the operation manager's kind-specific restart backend.

@@ -13,8 +13,8 @@ import (
 
 func TestFeatureHasNoPrivateProductOrExecutionOwner(t *testing.T) {
 	root := ".."
-	const feature = "github.com/MalenkiySolovey/solovey-component-server-protection"
-	const host = "github.com/MalenkiySolovey/solovey-host"
+	const feature = "github.com/AviaryDevs/solovey-component-server-protection"
+	const host = "github.com/AviaryDevs/solovey-host"
 	if err := filepath.WalkDir(root, func(name string, entry fs.DirEntry, err error) error {
 		if err != nil {
 			return err

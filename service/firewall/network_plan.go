@@ -6,12 +6,12 @@ import (
 	"errors"
 	"time"
 
-	repository "github.com/MalenkiySolovey/solovey-component-server-protection/service/durable"
-	helper "github.com/MalenkiySolovey/solovey-component-server-protection/service/helpercontract"
-	componenthealth "github.com/MalenkiySolovey/solovey-host/componenthost/health"
-	hostresources "github.com/MalenkiySolovey/solovey-host/componenthost/resources"
-	"github.com/MalenkiySolovey/solovey-host/hostref"
-	networkplan "github.com/MalenkiySolovey/solovey-host/network/planning"
+	repository "github.com/AviaryDevs/solovey-component-server-protection/service/durable"
+	helper "github.com/AviaryDevs/solovey-component-server-protection/service/helpercontract"
+	componenthealth "github.com/AviaryDevs/solovey-host/componenthost/health"
+	hostresources "github.com/AviaryDevs/solovey-host/componenthost/resources"
+	"github.com/AviaryDevs/solovey-host/hostref"
+	networkplan "github.com/AviaryDevs/solovey-host/network/planning"
 )
 
 // NetworkInputs is an operation-local read of canonical owner state. The

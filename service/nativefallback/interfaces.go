@@ -4,11 +4,11 @@ import (
 	"context"
 	"time"
 
-	"github.com/MalenkiySolovey/solovey-component-server-protection/domain"
-	protectionartifacts "github.com/MalenkiySolovey/solovey-component-server-protection/service/artifactcontract"
-	repository "github.com/MalenkiySolovey/solovey-component-server-protection/service/durable"
-	neutralfallback "github.com/MalenkiySolovey/solovey-host/componenthost/fallbacktargets"
-	coreinboundcontrol "github.com/MalenkiySolovey/solovey-host/coreruntime/inboundcontrol"
+	"github.com/AviaryDevs/solovey-component-server-protection/domain"
+	protectionartifacts "github.com/AviaryDevs/solovey-component-server-protection/service/artifactcontract"
+	repository "github.com/AviaryDevs/solovey-component-server-protection/service/durable"
+	neutralfallback "github.com/AviaryDevs/solovey-host/componenthost/fallbacktargets"
+	coreinboundcontrol "github.com/AviaryDevs/solovey-host/coreruntime/inboundcontrol"
 )
 
 type CoreReader interface {
