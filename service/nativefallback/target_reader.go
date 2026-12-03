@@ -6,7 +6,7 @@ import (
 	"strings"
 	"time"
 
-	neutralfallback "github.com/MalenkiySolovey/solovey-host/componenthost/fallbacktargets"
+	neutralfallback "github.com/AviaryDevs/solovey-host/componenthost/fallbacktargets"
 )
 
 // RegistryTargetReader consumes only neutral current facts. The exact

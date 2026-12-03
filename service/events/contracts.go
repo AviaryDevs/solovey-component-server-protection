@@ -5,8 +5,8 @@ import (
 	"errors"
 	"time"
 
-	"github.com/MalenkiySolovey/solovey-component-server-protection/domain"
-	"github.com/MalenkiySolovey/solovey-component-server-protection/service/scoring"
+	"github.com/AviaryDevs/solovey-component-server-protection/domain"
+	"github.com/AviaryDevs/solovey-component-server-protection/service/scoring"
 )
 
 type ProbeEvent struct {

@@ -5,9 +5,9 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/MalenkiySolovey/solovey-component-server-protection/service/operations"
-	componenthealth "github.com/MalenkiySolovey/solovey-host/componenthost/health"
-	hostresources "github.com/MalenkiySolovey/solovey-host/componenthost/resources"
+	"github.com/AviaryDevs/solovey-component-server-protection/service/operations"
+	componenthealth "github.com/AviaryDevs/solovey-host/componenthost/health"
+	hostresources "github.com/AviaryDevs/solovey-host/componenthost/resources"
 )
 
 func TestMissingArtifactOwnerRejectsBeforeAnyStateOrHelperRead(t *testing.T) {

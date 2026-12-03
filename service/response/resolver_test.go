@@ -6,9 +6,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/MalenkiySolovey/solovey-component-server-protection/domain"
-	protectionpolicy "github.com/MalenkiySolovey/solovey-component-server-protection/service/policy"
-	protectionresources "github.com/MalenkiySolovey/solovey-component-server-protection/service/resources"
+	"github.com/AviaryDevs/solovey-component-server-protection/domain"
+	protectionpolicy "github.com/AviaryDevs/solovey-component-server-protection/service/policy"
+	protectionresources "github.com/AviaryDevs/solovey-component-server-protection/service/resources"
 )
 
 func TestEveryStrategyIntentCellCannotFalseClaimApplied(t *testing.T) {

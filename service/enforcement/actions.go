@@ -10,7 +10,7 @@ import (
 	"sort"
 	"time"
 
-	"github.com/MalenkiySolovey/solovey-component-server-protection/domain"
+	"github.com/AviaryDevs/solovey-component-server-protection/domain"
 )
 
 type DynamicSetLimits struct {

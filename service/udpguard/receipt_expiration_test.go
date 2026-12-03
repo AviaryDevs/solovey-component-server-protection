@@ -3,7 +3,7 @@ package udpguard
 import (
 	"testing"
 
-	protectionrepository "github.com/MalenkiySolovey/solovey-component-server-protection/service/durable"
+	protectionrepository "github.com/AviaryDevs/solovey-component-server-protection/service/durable"
 )
 
 func TestReceiptExpiredReceiptHasExplicitUDPContractCode(t *testing.T) {

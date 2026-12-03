@@ -5,8 +5,8 @@ import (
 	"net/netip"
 	"time"
 
-	protectionresources "github.com/MalenkiySolovey/solovey-component-server-protection/service/resources"
-	hostresources "github.com/MalenkiySolovey/solovey-host/componenthost/resources"
+	protectionresources "github.com/AviaryDevs/solovey-component-server-protection/service/resources"
+	hostresources "github.com/AviaryDevs/solovey-host/componenthost/resources"
 )
 
 // RuntimeManagement contains current owner observations only. Recovery paths,

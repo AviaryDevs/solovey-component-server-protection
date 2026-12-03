@@ -4,8 +4,8 @@ import (
 	"context"
 	"errors"
 
-	protectionrepository "github.com/MalenkiySolovey/solovey-component-server-protection/service/durable"
-	protectionoperations "github.com/MalenkiySolovey/solovey-component-server-protection/service/operations"
+	protectionrepository "github.com/AviaryDevs/solovey-component-server-protection/service/durable"
+	protectionoperations "github.com/AviaryDevs/solovey-component-server-protection/service/operations"
 )
 
 // RuntimeLossReconciler owns restart classification for an already APPLIED

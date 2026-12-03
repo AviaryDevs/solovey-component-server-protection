@@ -6,8 +6,8 @@ import (
 	"testing"
 	"time"
 
-	hostsurface "github.com/MalenkiySolovey/solovey-host/componenthost/hostsurface"
-	hostresources "github.com/MalenkiySolovey/solovey-host/componenthost/resources"
+	hostsurface "github.com/AviaryDevs/solovey-host/componenthost/hostsurface"
+	hostresources "github.com/AviaryDevs/solovey-host/componenthost/resources"
 )
 
 func TestFirewallBaselineAddressFamilyResolutionCases1Through8(t *testing.T) {

@@ -7,7 +7,7 @@ import (
 	"sort"
 	"time"
 
-	protectionhelper "github.com/MalenkiySolovey/solovey-component-server-protection/service/helpercontract"
+	protectionhelper "github.com/AviaryDevs/solovey-component-server-protection/service/helpercontract"
 )
 
 func UnknownNginxRuntimeIdentityV2(now time.Time, managementRevision, reason string) NginxRuntimeIdentityV2 {

@@ -10,10 +10,10 @@ import (
 	"strings"
 	"time"
 
-	"github.com/MalenkiySolovey/solovey-component-server-protection/domain"
-	neutralfallback "github.com/MalenkiySolovey/solovey-host/componenthost/fallbacktargets"
-	hostresources "github.com/MalenkiySolovey/solovey-host/componenthost/resources"
-	coreinboundcontrol "github.com/MalenkiySolovey/solovey-host/coreruntime/inboundcontrol"
+	"github.com/AviaryDevs/solovey-component-server-protection/domain"
+	neutralfallback "github.com/AviaryDevs/solovey-host/componenthost/fallbacktargets"
+	hostresources "github.com/AviaryDevs/solovey-host/componenthost/resources"
+	coreinboundcontrol "github.com/AviaryDevs/solovey-host/coreruntime/inboundcontrol"
 )
 
 type Planner struct {

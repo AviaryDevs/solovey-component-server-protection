@@ -4,9 +4,9 @@ import (
 	"encoding/json"
 	"time"
 
-	"github.com/MalenkiySolovey/solovey-component-server-protection/domain"
-	repository "github.com/MalenkiySolovey/solovey-component-server-protection/service/durable"
-	neutralfallback "github.com/MalenkiySolovey/solovey-host/componenthost/fallbacktargets"
+	"github.com/AviaryDevs/solovey-component-server-protection/domain"
+	repository "github.com/AviaryDevs/solovey-component-server-protection/service/durable"
+	neutralfallback "github.com/AviaryDevs/solovey-host/componenthost/fallbacktargets"
 )
 
 const (

@@ -17,7 +17,7 @@ func TestReadOnlyPlannerHasNoMutationPersistenceOrPublicTransportDependency(t *t
 	}
 	root := filepath.Dir(current)
 	files := []string{"runtime_identity_v2.go", "planner_contracts_v2.go", "planner_v2.go"}
-	forbiddenImports := map[string]bool{"github.com/MalenkiySolovey/solovey-component-server-protection/service/helper": true, "github.com/MalenkiySolovey/solovey-component-server-protection/service/operations": true, "github.com/MalenkiySolovey/solovey-component-server-protection/service/artifacts": true, "github.com/MalenkiySolovey/solovey-component-server-protection/service/repository": true, "net/http": true}
+	forbiddenImports := map[string]bool{"github.com/AviaryDevs/solovey-component-server-protection/service/helper": true, "github.com/AviaryDevs/solovey-component-server-protection/service/operations": true, "github.com/AviaryDevs/solovey-component-server-protection/service/artifacts": true, "github.com/AviaryDevs/solovey-component-server-protection/service/repository": true, "net/http": true}
 	for _, name := range files {
 		path := filepath.Join(root, name)
 		parsed, err := parser.ParseFile(token.NewFileSet(), path, nil, 0)

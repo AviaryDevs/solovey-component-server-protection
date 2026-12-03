@@ -1,9 +1,9 @@
 package firewall
 
 import (
-	"github.com/MalenkiySolovey/solovey-component-server-protection/service/enforcement"
-	protectionresources "github.com/MalenkiySolovey/solovey-component-server-protection/service/resources"
-	hostresources "github.com/MalenkiySolovey/solovey-host/componenthost/resources"
+	"github.com/AviaryDevs/solovey-component-server-protection/service/enforcement"
+	protectionresources "github.com/AviaryDevs/solovey-component-server-protection/service/resources"
+	hostresources "github.com/AviaryDevs/solovey-host/componenthost/resources"
 )
 
 const (

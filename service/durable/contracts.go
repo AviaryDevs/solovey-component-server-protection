@@ -6,8 +6,8 @@ package durable
 import (
 	"encoding/json"
 	"errors"
-	"github.com/MalenkiySolovey/solovey-component-server-protection/domain"
-	neutralfallback "github.com/MalenkiySolovey/solovey-host/componenthost/fallbacktargets"
+	"github.com/AviaryDevs/solovey-component-server-protection/domain"
+	neutralfallback "github.com/AviaryDevs/solovey-host/componenthost/fallbacktargets"
 	"strings"
 	"time"
 )

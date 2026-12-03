@@ -9,10 +9,10 @@ import (
 	"strings"
 	"time"
 
-	networkplan "github.com/MalenkiySolovey/solovey-host/network/planning"
+	networkplan "github.com/AviaryDevs/solovey-host/network/planning"
 
-	protectionrepository "github.com/MalenkiySolovey/solovey-component-server-protection/service/durable"
-	hostresources "github.com/MalenkiySolovey/solovey-host/componenthost/resources"
+	protectionrepository "github.com/AviaryDevs/solovey-component-server-protection/service/durable"
+	hostresources "github.com/AviaryDevs/solovey-host/componenthost/resources"
 )
 
 const (

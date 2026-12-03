@@ -10,13 +10,13 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/MalenkiySolovey/solovey-component-server-protection/domain"
-	"github.com/MalenkiySolovey/solovey-component-server-protection/service/events"
-	"github.com/MalenkiySolovey/solovey-component-server-protection/service/observationio"
-	protectionresources "github.com/MalenkiySolovey/solovey-component-server-protection/service/resources"
-	"github.com/MalenkiySolovey/solovey-component-server-protection/service/scoring"
-	"github.com/MalenkiySolovey/solovey-host/componenthost/publicsurface"
-	hostresources "github.com/MalenkiySolovey/solovey-host/componenthost/resources"
+	"github.com/AviaryDevs/solovey-component-server-protection/domain"
+	"github.com/AviaryDevs/solovey-component-server-protection/service/events"
+	"github.com/AviaryDevs/solovey-component-server-protection/service/observationio"
+	protectionresources "github.com/AviaryDevs/solovey-component-server-protection/service/resources"
+	"github.com/AviaryDevs/solovey-component-server-protection/service/scoring"
+	"github.com/AviaryDevs/solovey-host/componenthost/publicsurface"
+	hostresources "github.com/AviaryDevs/solovey-host/componenthost/resources"
 )
 
 const (

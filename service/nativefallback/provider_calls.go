@@ -4,7 +4,7 @@ import (
 	"context"
 	"errors"
 
-	neutralfallback "github.com/MalenkiySolovey/solovey-host/componenthost/fallbacktargets"
+	neutralfallback "github.com/AviaryDevs/solovey-host/componenthost/fallbacktargets"
 )
 
 func providerCallError(contractError *neutralfallback.ProviderContractError, panicked bool) error {

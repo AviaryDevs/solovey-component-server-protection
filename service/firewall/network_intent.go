@@ -1,9 +1,9 @@
 package firewall
 
 import (
-	"github.com/MalenkiySolovey/solovey-component-server-protection/service/enforcement"
-	hostresources "github.com/MalenkiySolovey/solovey-host/componenthost/resources"
-	networkplan "github.com/MalenkiySolovey/solovey-host/network/planning"
+	"github.com/AviaryDevs/solovey-component-server-protection/service/enforcement"
+	hostresources "github.com/AviaryDevs/solovey-host/componenthost/resources"
+	networkplan "github.com/AviaryDevs/solovey-host/network/planning"
 )
 
 // protectionIntent binds the concrete owner plan to the reusable feature

@@ -4,9 +4,9 @@ import (
 	"context"
 	"time"
 
-	componenthealth "github.com/MalenkiySolovey/solovey-host/componenthost/health"
-	hostsurface "github.com/MalenkiySolovey/solovey-host/componenthost/hostsurface"
-	hostresources "github.com/MalenkiySolovey/solovey-host/componenthost/resources"
+	componenthealth "github.com/AviaryDevs/solovey-host/componenthost/health"
+	hostsurface "github.com/AviaryDevs/solovey-host/componenthost/hostsurface"
+	hostresources "github.com/AviaryDevs/solovey-host/componenthost/resources"
 )
 
 // ProviderDirectory resolves current facts and the existing lease authority.

@@ -2,7 +2,7 @@ package localproxy
 
 import (
 	"context"
-	protectionrepository "github.com/MalenkiySolovey/solovey-component-server-protection/service/durable"
+	protectionrepository "github.com/AviaryDevs/solovey-component-server-protection/service/durable"
 )
 
 // StateRepository contains only the durable operations consumed by this owner.

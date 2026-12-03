@@ -1,10 +1,10 @@
 package enforcement
 
 import (
-	"github.com/MalenkiySolovey/solovey-component-server-protection/domain"
-	hostresources "github.com/MalenkiySolovey/solovey-host/componenthost/resources"
-	"github.com/MalenkiySolovey/solovey-host/hostref"
-	networkplan "github.com/MalenkiySolovey/solovey-host/network/intent"
+	"github.com/AviaryDevs/solovey-component-server-protection/domain"
+	hostresources "github.com/AviaryDevs/solovey-host/componenthost/resources"
+	"github.com/AviaryDevs/solovey-host/hostref"
+	networkplan "github.com/AviaryDevs/solovey-host/network/intent"
 )
 
 type ManagementExemption struct {

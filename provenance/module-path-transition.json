@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "authoredFiles": {
+    ".github/workflows/source.yml": "5b71f8d0063daf3c43e971111319e6770a0260f860240919823760fcda5dded1",
+    "go.mod": "d9cd4c70cda9359dfaa08c3cfc9c1000bef0e1747b01b1ba3ee8f2ac5ec3ae06",
+    "go.sum": "a18eb5e31630ca1d05403505042b32962fb90c1197f3c0b70c98722b5eb0ad94",
+    "scripts/check-frontend.mjs": "132ec4db5aa8aaabd060ffdb29f155ab080d8776ebcf3495164ec5e2a5187811",
+    "scripts/check-source.mjs": "ab705411ecd28c4d81e1e43964e67cca00b73e56f84c02466a524819a19072d3"
+  }
+}

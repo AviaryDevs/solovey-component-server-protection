@@ -5,7 +5,7 @@ import (
 	"errors"
 	"fmt"
 
-	repository "github.com/MalenkiySolovey/solovey-component-server-protection/service/durable"
+	repository "github.com/AviaryDevs/solovey-component-server-protection/service/durable"
 )
 
 // RuntimeRecoveryError is an execution failure of a constructed recovery

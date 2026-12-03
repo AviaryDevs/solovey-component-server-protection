@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	helper "github.com/MalenkiySolovey/solovey-component-server-protection/service/helpercontract"
+	helper "github.com/AviaryDevs/solovey-component-server-protection/service/helpercontract"
 )
 
 type unexpectedInspectionHelper struct{}

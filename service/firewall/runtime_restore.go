@@ -5,11 +5,11 @@ import (
 	"errors"
 	"time"
 
-	repository "github.com/MalenkiySolovey/solovey-component-server-protection/service/durable"
-	helper "github.com/MalenkiySolovey/solovey-component-server-protection/service/helpercontract"
-	operations "github.com/MalenkiySolovey/solovey-component-server-protection/service/operations"
-	hostresources "github.com/MalenkiySolovey/solovey-host/componenthost/resources"
-	networkplan "github.com/MalenkiySolovey/solovey-host/network/planning"
+	repository "github.com/AviaryDevs/solovey-component-server-protection/service/durable"
+	helper "github.com/AviaryDevs/solovey-component-server-protection/service/helpercontract"
+	operations "github.com/AviaryDevs/solovey-component-server-protection/service/operations"
+	hostresources "github.com/AviaryDevs/solovey-host/componenthost/resources"
+	networkplan "github.com/AviaryDevs/solovey-host/network/planning"
 )
 
 type RuntimeLifecycle interface {

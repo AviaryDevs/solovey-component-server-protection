@@ -4,10 +4,10 @@ import (
 	"context"
 	"slices"
 
-	networkplan "github.com/MalenkiySolovey/solovey-host/network/planning"
+	networkplan "github.com/AviaryDevs/solovey-host/network/planning"
 
-	repository "github.com/MalenkiySolovey/solovey-component-server-protection/service/durable"
-	operations "github.com/MalenkiySolovey/solovey-component-server-protection/service/operations"
+	repository "github.com/AviaryDevs/solovey-component-server-protection/service/durable"
+	operations "github.com/AviaryDevs/solovey-component-server-protection/service/operations"
 )
 
 type OperatorStatus struct {

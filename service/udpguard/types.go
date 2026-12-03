@@ -8,8 +8,8 @@ import (
 	"strings"
 	"time"
 
-	protectionfirewall "github.com/MalenkiySolovey/solovey-component-server-protection/service/firewall"
-	hostresources "github.com/MalenkiySolovey/solovey-host/componenthost/resources"
+	protectionfirewall "github.com/AviaryDevs/solovey-component-server-protection/service/firewall"
+	hostresources "github.com/AviaryDevs/solovey-host/componenthost/resources"
 )
 
 const (

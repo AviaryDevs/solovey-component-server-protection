@@ -6,10 +6,10 @@ import (
 	"fmt"
 	"time"
 
-	protectionartifacts "github.com/MalenkiySolovey/solovey-component-server-protection/service/artifactcontract"
-	protectionrepository "github.com/MalenkiySolovey/solovey-component-server-protection/service/durable"
-	protectionhelper "github.com/MalenkiySolovey/solovey-component-server-protection/service/helpercontract"
-	protectionoperations "github.com/MalenkiySolovey/solovey-component-server-protection/service/operations"
+	protectionartifacts "github.com/AviaryDevs/solovey-component-server-protection/service/artifactcontract"
+	protectionrepository "github.com/AviaryDevs/solovey-component-server-protection/service/durable"
+	protectionhelper "github.com/AviaryDevs/solovey-component-server-protection/service/helpercontract"
+	protectionoperations "github.com/AviaryDevs/solovey-component-server-protection/service/operations"
 )
 
 // BackendRecovery resumes only the exact previous managed revision recorded by
