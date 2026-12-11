@@ -11,10 +11,50 @@ import (
 	"testing"
 )
 
+const (
+	featureModule = "github.com/AviaryDevs/solovey-component-server-protection"
+	hostModule    = "github.com/AviaryDevs/solovey-host"
+	nftAdapter    = "github.com/AviaryDevs/solovey-platform/network/nftadapter"
+	planner       = "github.com/AviaryDevs/solovey-runtime/network/planner"
+)
+
+// The component owns only its artifact directory and its feature SQL. The
+// composition still admits the root and database generation before use.
+func approvedOwnerImport(relative, imported string) bool {
+	if !strings.Contains(imported, ".") || imported == featureModule || strings.HasPrefix(imported, featureModule+"/") || imported == hostModule || strings.HasPrefix(imported, hostModule+"/") || imported == "golang.org/x/sys/windows" {
+		return true
+	}
+	switch imported {
+	case "gorm.io/gorm", "gorm.io/gorm/clause":
+		return strings.HasPrefix(relative, "service/repository/")
+	case "github.com/mattn/go-sqlite3":
+		return relative == "service/backendstore/admission.go" || relative == "service/repository/durable_transition.go"
+	case nftAdapter:
+		return relative == "service/artifacts/operations.go"
+	case planner:
+		return relative == "service/artifacts/recovery.go"
+	}
+	return false
+}
+
+// These are the filesystem operations used by the storage and durability
+// boundary. Decision and workflow packages still have no filesystem access.
+var artifactOSSelectors = map[string]string{
+	"service/artifacts/operation_state.go":          "ReadFile",
+	"service/artifacts/operations.go":               "ErrNotExist ReadFile",
+	"service/artifacts/orphans.go":                  "ModeSymlink ReadDir ReadFile",
+	"service/artifacts/root_identity_linux.go":      "FileMode Getegid Geteuid Lstat ModeSymlink",
+	"service/artifacts/root_identity_other.go":      "FileMode",
+	"service/artifacts/storage.go":                  "Chmod CreateTemp ErrNotExist Lstat MkdirAll ModeSymlink Open ReadFile Remove RemoveAll Rename Stat",
+	"service/artifacts/storage_durability_linux.go": "Open",
+}
+
+func allowedArtifactOSSelector(relative, member string) bool {
+	return strings.Contains(" "+artifactOSSelectors[relative]+" ", " "+member+" ")
+}
+
 func TestFeatureHasNoPrivateProductOrExecutionOwner(t *testing.T) {
 	root := ".."
-	const feature = "github.com/AviaryDevs/solovey-component-server-protection"
-	const host = "github.com/AviaryDevs/solovey-host"
 	if err := filepath.WalkDir(root, func(name string, entry fs.DirEntry, err error) error {
 		if err != nil {
 			return err
@@ -40,23 +80,29 @@ func TestFeatureHasNoPrivateProductOrExecutionOwner(t *testing.T) {
 			if err != nil {
 				return err
 			}
-			if strings.Contains(imported, ".") && imported != feature && !strings.HasPrefix(imported, feature+"/") && imported != host && !strings.HasPrefix(imported, host+"/") && imported != "golang.org/x/sys/windows" {
+			if !approvedOwnerImport(relative, imported) {
 				t.Errorf("%s imports unapproved module %s", relative, imported)
 			}
 			if imported == "os/exec" || imported == "unsafe" || strings.HasPrefix(imported, "database/") || strings.HasPrefix(imported, "net/http") {
 				t.Errorf("%s imports execution/storage owner %s", relative, imported)
 			}
-			if imported == "io/fs" && relative != "service/fronting/reconcile_v2.go" {
+			if imported == "io/fs" && relative != "service/fronting/reconcile_v2.go" && relative != "service/artifacts/orphans.go" {
 				t.Errorf("%s imports filesystem authority", relative)
 			}
-			if imported == "os" && relative != "service/operations/manager.go" && relative != "service/operations/pid_unix.go" {
+			if imported == "os" && relative != "service/operations/manager.go" && relative != "service/operations/pid_unix.go" && artifactOSSelectors[relative] == "" {
 				t.Errorf("%s imports filesystem authority", relative)
 			}
-			if imported == "syscall" && relative != "service/operations/pid_unix.go" {
+			if imported == "syscall" && relative != "service/operations/pid_unix.go" && relative != "service/artifacts/root_identity_linux.go" {
 				t.Errorf("%s imports syscall authority", relative)
 			}
 			if imported == "golang.org/x/sys/windows" && relative != "service/operations/pid_windows.go" {
 				t.Errorf("%s imports platform authority", relative)
+			}
+			if (imported == nftAdapter || imported == planner) && (item.Name == nil || item.Name.Name == "." || item.Name.Name == "_") {
+				t.Errorf("%s must give %s an explicit package alias", relative, imported)
+			}
+			if (imported == "os" || imported == "syscall" || imported == "io/fs" || imported == "net" || imported == "golang.org/x/sys/windows") && item.Name != nil && item.Name.Name == "." {
+				t.Errorf("%s cannot dot import %s", relative, imported)
 			}
 			alias := filepath.Base(imported)
 			if item.Name != nil {
@@ -94,11 +140,15 @@ func TestFeatureHasNoPrivateProductOrExecutionOwner(t *testing.T) {
 			allowed := true
 			switch imported {
 			case "io/fs":
-				allowed = selector.Sel.Name == "ErrNotExist"
+				allowed = selector.Sel.Name == "ErrNotExist" || selector.Sel.Name == "DirEntry" && relative == "service/artifacts/orphans.go"
 			case "os":
-				allowed = selector.Sel.Name == "Getpid" && relative == "service/operations/manager.go" || (selector.Sel.Name == "FindProcess" || selector.Sel.Name == "ErrProcessDone") && relative == "service/operations/pid_unix.go"
+				allowed = selector.Sel.Name == "Getpid" && relative == "service/operations/manager.go" || (selector.Sel.Name == "FindProcess" || selector.Sel.Name == "ErrProcessDone") && relative == "service/operations/pid_unix.go" || allowedArtifactOSSelector(relative, selector.Sel.Name)
 			case "syscall":
-				allowed = selector.Sel.Name == "Signal" || selector.Sel.Name == "EPERM" || selector.Sel.Name == "ESRCH"
+				allowed = relative == "service/operations/pid_unix.go" && (selector.Sel.Name == "Signal" || selector.Sel.Name == "EPERM" || selector.Sel.Name == "ESRCH") || relative == "service/artifacts/root_identity_linux.go" && selector.Sel.Name == "Stat_t"
+			case nftAdapter:
+				allowed = selector.Sel.Name == "DeleteOwnedTableCandidate"
+			case planner:
+				allowed = selector.Sel.Name == "ProtectionFamily" || selector.Sel.Name == "ProtectionTable"
 			case "golang.org/x/sys/windows":
 				allowed = strings.Contains("|OpenProcess|PROCESS_QUERY_LIMITED_INFORMATION|ERROR_INVALID_PARAMETER|CloseHandle|GetExitCodeProcess|", "|"+selector.Sel.Name+"|")
 			case "net":

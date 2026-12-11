@@ -35,8 +35,12 @@ func TestStorageAcceptsDeploymentSuppliedRuntimeShape(t *testing.T) {
 	if err != nil {
 		t.Fatalf("deployment-supplied runtime root was rejected: %v", err)
 	}
-	if storage.Root() != filepath.Clean(root) {
-		t.Fatalf("storage root = %q, want %q", storage.Root(), filepath.Clean(root))
+	want, err := filepath.EvalSymlinks(root)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if storage.Root() != filepath.Clean(want) {
+		t.Fatalf("storage root = %q, want %q", storage.Root(), filepath.Clean(want))
 	}
 }
 

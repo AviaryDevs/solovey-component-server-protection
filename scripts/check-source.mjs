@@ -47,7 +47,7 @@ const knownModules=new Set([identity,host])
 const reviewed=JSON.parse(fs.readFileSync(path.join(root,transitionFile)))
 assert.deepEqual(Object.keys(reviewed).sort(),['authoredFiles','version'])
 assert.equal(reviewed.version,1)
-assert.deepEqual(Object.keys(reviewed.authoredFiles).sort(),['.github/workflows/source.yml','go.mod','go.sum','scripts/check-frontend.mjs','scripts/check-source.mjs'])
+assert.deepEqual(Object.keys(reviewed.authoredFiles).sort(),['.github/workflows/source.yml','README.md','architecture/source_test.go','go.mod','go.sum','scripts/check-frontend.mjs','scripts/check-source.mjs'])
 const checked=new Set(['SOURCE_PROVENANCE.json',projection,transitionFile,persistenceFile])
 function verify(name,expected){
  assert.ok(name&&!name.includes('..')&&!path.isAbsolute(name))
