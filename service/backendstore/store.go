@@ -7,8 +7,8 @@ import (
 	"github.com/AviaryDevs/solovey-component-server-protection/domain"
 	"github.com/AviaryDevs/solovey-component-server-protection/service/durable"
 	"github.com/AviaryDevs/solovey-component-server-protection/service/events"
+	"github.com/AviaryDevs/solovey-component-server-protection/service/repository"
 	"github.com/AviaryDevs/solovey-component-server-protection/service/scoring"
-	"github.com/AviaryDevs/solovey-ui/components/server-protection/service/repository"
 	"net/netip"
 	"time"
 )

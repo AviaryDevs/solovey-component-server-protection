@@ -4,7 +4,7 @@ import (
 	"context"
 
 	"github.com/AviaryDevs/solovey-component-server-protection/service/durable"
-	"github.com/AviaryDevs/solovey-ui/components/server-protection/service/repository"
+	"github.com/AviaryDevs/solovey-component-server-protection/service/repository"
 )
 
 // These typed owner views remain outside the narrower feature Store interfaces.

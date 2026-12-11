@@ -6,17 +6,17 @@ import (
 	"strings"
 	"testing"
 
-	dbsqlite "github.com/AviaryDevs/solovey-ui/database/sqlite"
 	sqlite3 "github.com/mattn/go-sqlite3"
+	"gorm.io/driver/sqlite"
 	"gorm.io/gorm"
 )
 
 func TestDurableTransitionReservesWriterBeforeAuthorityRead(t *testing.T) {
-	if err := dbsqlite.Init(filepath.Join(t.TempDir(), "production.db")); err != nil {
+	dsn := filepath.Join(t.TempDir(), "production.db") + "?_busy_timeout=10000&_journal_mode=WAL&_synchronous=NORMAL&_foreign_keys=on"
+	db, err := gorm.Open(sqlite.Open(dsn), &gorm.Config{})
+	if err != nil {
 		t.Fatal(err)
 	}
-	t.Cleanup(func() { _ = dbsqlite.Close() })
-	db := dbsqlite.DB()
 	if err := Migrate(db); err != nil {
 		t.Fatal(err)
 	}
@@ -24,6 +24,7 @@ func TestDurableTransitionReservesWriterBeforeAuthorityRead(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
+	t.Cleanup(func() { _ = pool.Close() })
 	competitor, err := pool.Conn(t.Context())
 	if err != nil {
 		t.Fatal(err)

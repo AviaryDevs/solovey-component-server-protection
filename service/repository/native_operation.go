@@ -11,7 +11,7 @@ import (
 	"time"
 
 	"github.com/AviaryDevs/solovey-component-server-protection/domain"
-	neutralfallback "github.com/AviaryDevs/solovey-ui/componenthost/fallbacktargets"
+	neutralfallback "github.com/AviaryDevs/solovey-host/componenthost/fallbacktargets"
 	"gorm.io/gorm"
 	"gorm.io/gorm/clause"
 )

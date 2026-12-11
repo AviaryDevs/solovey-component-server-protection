@@ -15,7 +15,7 @@ import (
 	"github.com/AviaryDevs/solovey-component-server-protection/domain"
 	"github.com/AviaryDevs/solovey-component-server-protection/service/events"
 	"github.com/AviaryDevs/solovey-component-server-protection/service/scoring"
-	neutralfallback "github.com/AviaryDevs/solovey-ui/componenthost/fallbacktargets"
+	neutralfallback "github.com/AviaryDevs/solovey-host/componenthost/fallbacktargets"
 	"gorm.io/driver/sqlite"
 	"gorm.io/gorm"
 )

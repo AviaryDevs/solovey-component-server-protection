@@ -1,19 +1,11 @@
 package backendstore
 
 import (
-	"context"
 	"errors"
 
-	dbsqlite "github.com/AviaryDevs/solovey-backend/storage/sqlite"
 	"github.com/AviaryDevs/solovey-component-server-protection/service/durable"
 	sqlite3 "github.com/mattn/go-sqlite3"
 )
-
-// AdmitMaintenance spans only protection journal/reconciliation work. The
-// existing Backend owns the lease, generation and nested context admission.
-func (s *Store) AdmitMaintenance(ctx context.Context) (context.Context, func(), error) {
-	return dbsqlite.AcquireOperation(ctx)
-}
 
 type driverDiagnosticError struct{ cause error }
 

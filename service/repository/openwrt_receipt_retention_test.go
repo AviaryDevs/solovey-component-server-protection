@@ -9,16 +9,11 @@ import (
 	"testing"
 	"time"
 
-	openwrtdeployment "github.com/AviaryDevs/solovey-ui/deploy/openwrt"
 	"gorm.io/driver/sqlite"
 	"gorm.io/gorm"
 )
 
 func TestOpenWrtFeatureReceiptStoresRemainBoundedAcrossRestart(t *testing.T) {
-	profile := openwrtdeployment.DefaultProfile()
-	if err := profile.Validate(); err != nil || profile.DatabaseFolder != openwrtdeployment.DefaultDatabaseFolder {
-		t.Fatalf("locked OpenWrt persistent database profile=%#v err=%v", profile, err)
-	}
 	databasePath := filepath.Join(t.TempDir(), "receipts-receipt-openwrt.db")
 	db := openReceiptOpenWrtDatabase(t, databasePath)
 	now := time.Now().UTC().Truncate(time.Second)
