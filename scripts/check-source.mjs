@@ -12,16 +12,23 @@ assert.equal(process.env.GOWORK,'off','qualification requires GOWORK=off')
 assert.ok((process.env.GOFLAGS??'').split(/\s+/).every(flag=>!flag||flag==='-mod=readonly'),'source qualification rejects Go flag substitution')
 const projection='.github/solovey-sources.json'
 const transitionFile='provenance/module-path-transition.json'
+const persistenceFile='provenance/persistence-migration.json'
 const {version,references,registryProjectionSHA256}=JSON.parse(fs.readFileSync(path.join(root,projection)))
 assert.equal(version,1)
 assert.equal(hash(JSON.stringify({version,references})),registryProjectionSHA256)
 const identity=references['component-server-protection.module'],host=references['host.module']
 assert.match(identity,/^github\.com\/[A-Za-z0-9-]+\/solovey-component-server-protection$/)
 assert.match(host,/^github\.com\/[A-Za-z0-9-]+\/solovey-host$/)
+const platform=references['platform.module'], runtime=references['runtime.module']
+assert.match(platform,/^github\.com\/[A-Za-z0-9-]+\/solovey-platform$/)
+assert.match(runtime,/^github\.com\/[A-Za-z0-9-]+\/solovey-runtime$/)
 const mod=JSON.parse(execFileSync('go',['mod','edit','-json'],{cwd:root,encoding:'utf8'}))
 assert.equal(mod.Module.Path,identity)
 assert.ok(!(mod.Replace??[]).length,'source module replacements are forbidden')
-assert.deepEqual(Object.fromEntries((mod.Require??[]).map(item=>[item.Path,item.Version])),{[host]:'v0.12.10','golang.org/x/sys':'v0.49.0'},'unreviewed module requirements')
+assert.deepEqual(Object.fromEntries((mod.Require??[]).filter(item=>!item.Indirect).map(item=>[item.Path,item.Version])),{
+ [host]:'v0.12.13',[platform]:'v0.3.3',[runtime]:'v0.3.4',
+ 'github.com/mattn/go-sqlite3':'v1.14.49','golang.org/x/sys':'v0.49.0','gorm.io/driver/sqlite':'v1.6.0','gorm.io/gorm':'v1.31.1'
+},'unreviewed direct module requirements')
 const source=JSON.parse(fs.readFileSync(path.join(root,'SOURCE_PROVENANCE.json')))
 assert.equal(source.schema,'solovey.component.source-provenance/v1')
 assert.equal(source.component,'server-protection')
@@ -40,8 +47,8 @@ const knownModules=new Set([identity,host])
 const reviewed=JSON.parse(fs.readFileSync(path.join(root,transitionFile)))
 assert.deepEqual(Object.keys(reviewed).sort(),['authoredFiles','version'])
 assert.equal(reviewed.version,1)
-assert.deepEqual(Object.keys(reviewed.authoredFiles).sort(),['.github/workflows/source.yml','go.mod','go.sum','scripts/check-frontend.mjs','scripts/check-source.mjs'])
-const checked=new Set(['SOURCE_PROVENANCE.json',projection,transitionFile])
+assert.deepEqual(Object.keys(reviewed.authoredFiles).sort(),['.github/workflows/source.yml','README.md','architecture/source_test.go','go.mod','go.sum','scripts/check-frontend.mjs','scripts/check-source.mjs'])
+const checked=new Set(['SOURCE_PROVENANCE.json',projection,transitionFile,persistenceFile])
 function verify(name,expected){
  assert.ok(name&&!name.includes('..')&&!path.isAbsolute(name))
  const bytes=fs.readFileSync(path.join(root,name))
@@ -68,13 +75,42 @@ function verify(name,expected){
 }
 for(const item of source.files)verify(item.destination,item.destinationSHA256)
 for(const [name,expected] of Object.entries(source.authoredFiles))verify(name,expected)
+const persistence=JSON.parse(fs.readFileSync(path.join(root,persistenceFile)))
+assert.deepEqual(Object.keys(persistence).sort(),['adapted','history','panelIntegration','relocation','version'])
+assert.equal(persistence.version,1)
+assert.equal(persistence.history,'038dce12563a0301eae906a2e4a9cd15b6984dec')
+assert.equal(persistence.relocation,'32256985a15a2ce656080cb8ab61be17bb79caa6')
+assert.deepEqual(persistence.panelIntegration,["service/repository/restore_lifetime_test.go"])
+git(['merge-base','--is-ancestor',persistence.history,persistence.relocation])
+git(['merge-base','--is-ancestor',persistence.relocation,'HEAD'])
+const moved=git(['ls-tree','-r','--name-only',persistence.relocation,'--','service/artifacts','service/backendstore','service/repository']).split('\n')
+assert.equal(moved.length,61)
+for (const name of moved) {
+ const original='components/server-protection/'+name.replace(/^service\/backendstore\//,'backendstore/')
+ assert.equal(git(['rev-parse',persistence.relocation+':'+name]),git(['rev-parse',persistence.history+':'+original]),'historical relocation drift: '+name)
+ if(persistence.panelIntegration.includes(name)){
+  assert.ok(!fs.existsSync(path.join(root,name)),'Panel integration test present at the component boundary')
+  continue
+ }
+ const bytes=fs.readFileSync(path.join(root,name))
+ const old=execFileSync('git',['show',persistence.relocation+':'+name],{cwd:root})
+ const adapted=persistence.adapted[name]
+ assert.equal(hash(bytes),adapted??hash(old),'persistence source drift: '+name)
+ assert.ok(!checked.has(name),'duplicate source mapping: '+name)
+ checked.add(name)
+}
+for(const name of Object.keys(persistence.adapted))assert.ok(moved.includes(name)&&!persistence.panelIntegration.includes(name),'unreviewed persistence adaptation: '+name)
 const tracked=git(['ls-files','-z']).split('\0').filter(Boolean)
 assert.deepEqual([...checked].sort(),[...tracked].sort(),'every tracked file needs a reviewed source identity')
 assert.ok(!tracked.some(name=>name.includes('node_modules/')||name.startsWith('.frontend-check/')||name.startsWith('components/')),'generated or retired Product source included')
 const output=execFileSync('go',['list','-deps','-test','-json','./...'],{cwd:root,encoding:'utf8',maxBuffer:24*1024*1024})
 const packages=(output.match(/^{[\s\S]*?^}/gm)??[]).map(JSON.parse)
 assert.ok(packages.length>0)
-const allowed=new Set([identity,host,'golang.org/x/sys'])
+const allowed=new Set([
+ identity,host,platform,runtime,'golang.org/x/sys','golang.org/x/text',
+ 'github.com/jinzhu/inflection','github.com/jinzhu/now','github.com/mattn/go-sqlite3','gorm.io/driver/sqlite','gorm.io/gorm',
+ 'github.com/mdlayher/netlink','github.com/mdlayher/socket','golang.org/x/net','golang.org/x/sync'
+])
 for(const pkg of packages)if(pkg.Module){assert.ok(allowed.has(pkg.Module.Path),`unapproved dependency ${pkg.ImportPath}`);assert.ok(!pkg.Module.Replace,'source module substitution')}
 for(const name of tracked.filter(name=>/\.(go|ts|vue)$/.test(name))) {
  const text=fs.readFileSync(path.join(root,name),'utf8')

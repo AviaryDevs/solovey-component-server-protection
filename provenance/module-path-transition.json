@@ -1,10 +1,12 @@
 {
   "version": 1,
   "authoredFiles": {
-    ".github/workflows/source.yml": "5b71f8d0063daf3c43e971111319e6770a0260f860240919823760fcda5dded1",
-    "go.mod": "d9cd4c70cda9359dfaa08c3cfc9c1000bef0e1747b01b1ba3ee8f2ac5ec3ae06",
-    "go.sum": "a18eb5e31630ca1d05403505042b32962fb90c1197f3c0b70c98722b5eb0ad94",
+    ".github/workflows/source.yml": "cda03c51be72cca5b47374ed6381dc67301beb955f0fcb4deda44d11a0879787",
+    "README.md": "76de946bf1f56f494556099930b185192877546ef9e6455f8187b46679068b23",
+    "architecture/source_test.go": "de27b629fb3aa528d268b8c37944747414e045f4f391c40aff613dd2eae27ef1",
+    "go.mod": "110a9f69bd0fd48014db9b3091f02fcbc72f416096b8ddab0d3619fb6dc29481",
+    "go.sum": "9b6cb99e926335edeff1e6277ece1a752a48947caf48662a664b6fb6aba71788",
     "scripts/check-frontend.mjs": "132ec4db5aa8aaabd060ffdb29f155ab080d8776ebcf3495164ec5e2a5187811",
-    "scripts/check-source.mjs": "ab705411ecd28c4d81e1e43964e67cca00b73e56f84c02466a524819a19072d3"
+    "scripts/check-source.mjs": "74e535a14e78877c928c2a1364df6d368d4a9dce7d4ffac710d8e3f8bc9f81ef"
   }
 }

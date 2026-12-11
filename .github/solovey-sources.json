@@ -3,7 +3,9 @@
   "references": {
     "component-server-protection.module": "github.com/AviaryDevs/solovey-component-server-protection",
     "host.module": "github.com/AviaryDevs/solovey-host",
-    "product.fixtureRepository": "AviaryDevs/solovey-ui"
+    "platform.module": "github.com/AviaryDevs/solovey-platform",
+    "product.fixtureRepository": "AviaryDevs/solovey-ui",
+    "runtime.module": "github.com/AviaryDevs/solovey-runtime"
   },
-  "registryProjectionSHA256": "a730b7ff3295a98ae07f416f380b04dbc8b92794f3220c65b2427f71a26141f5"
+  "registryProjectionSHA256": "625d3f18970bd7f242d4a85342dd286abec6545751dedb08585ead54ffc8f0d9"
 }
