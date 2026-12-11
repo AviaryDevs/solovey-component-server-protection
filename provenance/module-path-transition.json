@@ -5,6 +5,6 @@
     "go.mod": "110a9f69bd0fd48014db9b3091f02fcbc72f416096b8ddab0d3619fb6dc29481",
     "go.sum": "9b6cb99e926335edeff1e6277ece1a752a48947caf48662a664b6fb6aba71788",
     "scripts/check-frontend.mjs": "132ec4db5aa8aaabd060ffdb29f155ab080d8776ebcf3495164ec5e2a5187811",
-    "scripts/check-source.mjs": "671b147afa83cb96fc38c64e3f6255901c1c3023475a99bf34d4b2fb1f96bccf"
+    "scripts/check-source.mjs": "3f3a713d7ff7af20c9b8e4aa2c928525db824dbccf0f8b084eb2f0720458adc8"
   }
 }

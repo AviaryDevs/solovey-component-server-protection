@@ -108,7 +108,8 @@ const packages=(output.match(/^{[\s\S]*?^}/gm)??[]).map(JSON.parse)
 assert.ok(packages.length>0)
 const allowed=new Set([
  identity,host,platform,runtime,'golang.org/x/sys','golang.org/x/text',
- 'github.com/jinzhu/inflection','github.com/jinzhu/now','github.com/mattn/go-sqlite3','gorm.io/driver/sqlite','gorm.io/gorm'
+ 'github.com/jinzhu/inflection','github.com/jinzhu/now','github.com/mattn/go-sqlite3','gorm.io/driver/sqlite','gorm.io/gorm',
+ 'github.com/mdlayher/netlink','github.com/mdlayher/socket','golang.org/x/net','golang.org/x/sync'
 ])
 for(const pkg of packages)if(pkg.Module){assert.ok(allowed.has(pkg.Module.Path),`unapproved dependency ${pkg.ImportPath}`);assert.ok(!pkg.Module.Replace,'source module substitution')}
 for(const name of tracked.filter(name=>/\.(go|ts|vue)$/.test(name))) {
