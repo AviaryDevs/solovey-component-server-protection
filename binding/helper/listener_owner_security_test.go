@@ -74,7 +74,17 @@ func selectedPlatformSource(t *testing.T) string {
 		t.Helper()
 		cmd := exec.Command("go", args...)
 		cmd.Dir = filepath.Join("..", "..")
-		cmd.Env = append(os.Environ(), "GOWORK=off")
+		// The Product Extended harness supplies a modfile through GOFLAGS. The
+		// nested resolver runs from this owner module, so retain readonly mode
+		// while preventing the parent module's modfile from leaking in.
+		env := make([]string, 0, len(os.Environ())+2)
+		for _, value := range os.Environ() {
+			if strings.HasPrefix(value, "GOFLAGS=") || strings.HasPrefix(value, "GOWORK=") {
+				continue
+			}
+			env = append(env, value)
+		}
+		cmd.Env = append(env, "GOWORK=off", "GOFLAGS=-mod=readonly")
 		data, err := cmd.Output()
 		if err != nil {
 			var exitErr *exec.ExitError
