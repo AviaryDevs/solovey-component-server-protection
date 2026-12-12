@@ -7,8 +7,6 @@ import (
 	"strings"
 	"sync"
 	"time"
-
-	protectionruntime "github.com/AviaryDevs/solovey-ui/components/server-protection/runtimecontract"
 )
 
 type MockInvoker struct {
@@ -87,7 +85,7 @@ type FakeNginxExecutor struct {
 }
 
 func NewFakeNginxExecutor() *FakeNginxExecutor {
-	managedRoot := path.Join(protectionruntime.Installed().RuntimeRoot, "nginx")
+	managedRoot := "/fixture/server-protection/nginx"
 	identity := BinaryIdentity{Path: "/usr/sbin/nginx", TargetPath: "/usr/sbin/nginx", Device: 1, Inode: 2,
 		Size: 1024, Mode: 0o755, Digest: strings.Repeat("a", 64)}
 	return &FakeNginxExecutor{Support: NginxSupport{PlatformKnown: true, Linux: true, Available: true, Binary: identity, ManagedRoot: managedRoot, ControlledConfig: path.Join(managedRoot, "loader.conf"), MasterPID: 100}, Version: NginxVersionResult{Detected: true, Version: "1.26.0", Modules: []string{"ssl_preread", "stream"}, Binary: identity}, Revisions: map[string]string{}, RevisionListeners: map[string][]NginxListener{}, Fail: map[Operation]error{}, FailSequence: map[Operation][]error{}, FailAfter: map[Operation]error{}, Reloaded: map[string]NginxResult{}}

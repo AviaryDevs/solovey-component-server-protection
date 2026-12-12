@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	networkplan "github.com/AviaryDevs/solovey-runtime/network/planner"
+	networkplan "github.com/AviaryDevs/solovey-host/network/planning"
 )
 
 type fakeNFTExecutor struct {

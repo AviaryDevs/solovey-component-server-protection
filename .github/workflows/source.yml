@@ -34,6 +34,13 @@ jobs:
         run: node scripts/check-source.mjs
       - name: Policy, ownership and failure-path race regressions
         run: go test -race -count=1 ./...
+      - name: Qualify managed nginx ownership using temporary files (no service)
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          set -euo pipefail
+          go test -race -c -o "$RUNNER_TEMP/protection-helper.test" ./binding/helper
+          sudo -n "$RUNNER_TEMP/protection-helper.test" -test.v -test.run '^(TestNginxOwnerBindSafeObjectsAndRejectAmbiguity|TestManagedInstallLeavesUserNginxConfigurationUnchanged|TestNginxRevisionRefusesSymlink)$'
       - name: Vet and minimal composition
         run: |
           go mod tidy -diff

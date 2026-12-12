@@ -3,15 +3,25 @@ package helper
 import (
 	"context"
 	"errors"
-	canonical "github.com/AviaryDevs/solovey-component-server-protection/service/helpercontract"
 	"os"
 	"time"
 
+	canonical "github.com/AviaryDevs/solovey-component-server-protection/service/helpercontract"
+	networkplan "github.com/AviaryDevs/solovey-host/network/planning"
 	nftables "github.com/AviaryDevs/solovey-platform/network/nftadapter"
-	networkplan "github.com/AviaryDevs/solovey-runtime/network/planner"
-
-	sshbroker "github.com/AviaryDevs/solovey-ui/internal/ops/sshbroker"
 )
+
+// ListenerOwnerExecutor supplies observations for the admitted deployment.
+type ListenerOwnerExecutor interface {
+	Detect(context.Context) ListenerOwnerSupport
+	Observe(context.Context, ListenerOwnerObserveRequest) (*ListenerOwnerObserveResult, error)
+}
+
+// SSHRecoveryExecutor supplies bounded recovery facts from the host SSH owner.
+type SSHRecoveryExecutor interface {
+	Detect(context.Context) SSHRecoverySupport
+	Observe(context.Context, SSHRecoveryObserveRequest) (*SSHRecoveryResult, error)
+}
 
 // ContractEngine is the privileged side of the typed protocol. Its executor
 // vocabulary can address only the Solovey-managed nft table.
@@ -25,20 +35,12 @@ type ContractEngine struct {
 	now                   func() time.Time
 }
 
-func NewContractEngine(root ManagedRoot) ContractEngine {
-	return newContractEngine(root, sshbroker.ResolvedSSHComposition{})
-}
-
-// NewContractEngineWithSSHComposition accepts only the resolved release
-// record produced by the SSH composition authority. Recovery never parses
-// deployment environment selectors or caller-supplied targets.
-func NewContractEngineWithSSHComposition(root ManagedRoot, composition sshbroker.ResolvedSSHComposition) ContractEngine {
-	return newContractEngine(root, composition)
-}
-
-func newContractEngine(root ManagedRoot, composition sshbroker.ResolvedSSHComposition) ContractEngine {
+// NewContractEngine binds the component's semantic operations to an admitted
+// root and typed observations. The existing privileged broker must authenticate
+// and admit the request before invoking this engine.
+func NewContractEngine(root ManagedRoot, listeners ListenerOwnerExecutor, recovery SSHRecoveryExecutor) ContractEngine {
 	network := nftables.NewEngine(root)
-	return ContractEngine{root: root, network: &network, nginxExecutor: newSystemNginxExecutor(root), listenerOwnerExecutor: newComposedListenerOwnerExecutor(), sshRecoveryExecutor: newComposedSSHRecoveryExecutor(composition), now: time.Now}
+	return ContractEngine{root: root, network: &network, nginxExecutor: newSystemNginxExecutor(root), listenerOwnerExecutor: listeners, sshRecoveryExecutor: recovery, now: time.Now}
 }
 
 func (e ContractEngine) networkEngine() nftables.Engine {

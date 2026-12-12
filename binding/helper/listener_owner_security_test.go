@@ -12,7 +12,8 @@ import (
 	"testing"
 	"time"
 
-	hostfacts "github.com/AviaryDevs/solovey-ui/componenthost/hostsurface"
+	canonical "github.com/AviaryDevs/solovey-component-server-protection/service/helpercontract"
+	hostfacts "github.com/AviaryDevs/solovey-host/componenthost/hostsurface"
 )
 
 func TestFirewallBaselineSecurityCases33Through40(t *testing.T) {
@@ -44,7 +45,7 @@ func TestFirewallBaselineSecurityCases33Through40(t *testing.T) {
 		}
 	})
 	t.Run("38_diagnostics_are_secret_free", func(t *testing.T) {
-		reasons := normalizedOwnerReasons([]string{"password=do-not-emit", "listener_unobserved"})
+		reasons := canonical.NormalizedOwnerReasons([]string{"password=do-not-emit", "listener_unobserved"})
 		encoded, _ := json.Marshal(reasons)
 		for _, forbidden := range []string{"password", "do-not-emit", "secret", "cookie="} {
 			if strings.Contains(strings.ToLower(string(encoded)), forbidden) {
@@ -72,7 +73,7 @@ func selectedPlatformSource(t *testing.T) string {
 	run := func(args ...string) []byte {
 		t.Helper()
 		cmd := exec.Command("go", args...)
-		cmd.Dir = filepath.Join("..", "..", "..", "..")
+		cmd.Dir = filepath.Join("..", "..")
 		cmd.Env = append(os.Environ(), "GOWORK=off")
 		data, err := cmd.Output()
 		if err != nil {
@@ -105,10 +106,10 @@ func selectedPlatformSource(t *testing.T) string {
 }
 
 func TestListenerOwnerObservationHasExplicitBoundedHashWindow(t *testing.T) {
-	if got := timeoutFor(OperationListenerOwnerObserve); got != 60*time.Second {
+	if got := TimeoutFor(OperationListenerOwnerObserve); got != 60*time.Second {
 		t.Fatalf("listener owner timeout = %s, want 60s", got)
 	}
-	if got := timeoutFor(OperationCapabilities); got >= timeoutFor(OperationListenerOwnerObserve) {
+	if got := TimeoutFor(OperationCapabilities); got >= TimeoutFor(OperationListenerOwnerObserve) {
 		t.Fatalf("ordinary read-only timeout %s was widened with owner hashing", got)
 	}
 }
@@ -139,7 +140,7 @@ func (f *firewallBaselineOwnerExecutorFake) Detect(context.Context) ListenerOwne
 func (f *firewallBaselineOwnerExecutorFake) Observe(context.Context, ListenerOwnerObserveRequest) (*ListenerOwnerObserveResult, error) {
 	f.calls++
 	result := &ListenerOwnerObserveResult{Facts: []hostfacts.ListenerOwnerFactV1{}, ReasonCodes: []string{"listener_unobserved"}}
-	sealListenerOwnerResult(result)
+	canonical.SealListenerOwnerResult(result)
 	return result, nil
 }
 

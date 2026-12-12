@@ -4,8 +4,9 @@ import (
 	"context"
 	"errors"
 	"fmt"
-	canonical "github.com/AviaryDevs/solovey-component-server-protection/service/helpercontract"
 	"time"
+
+	canonical "github.com/AviaryDevs/solovey-component-server-protection/service/helpercontract"
 )
 
 type LockValidator interface {
@@ -59,7 +60,7 @@ type Client struct {
 }
 
 func NewClient(root ManagedRoot, locks LockValidator, invoker Invoker, audit AuditRecorder) (*Client, error) {
-	if root.path == "" {
+	if root == nil || root.Path() == "" {
 		return nil, errors.New("managed runtime root is required")
 	}
 	if locks == nil {
@@ -148,7 +149,7 @@ func (c *Client) ExecuteWithMetadata(ctx context.Context, request Request) (Resp
 		}
 	}
 
-	timeout := timeoutFor(request.Operation)
+	timeout := TimeoutFor(request.Operation)
 	invokeCtx, cancel := context.WithTimeout(ctx, timeout)
 	defer cancel()
 	response, facts, err := c.invoker.Invoke(invokeCtx, request)
@@ -170,7 +171,7 @@ func (c *Client) ExecuteWithMetadata(ctx context.Context, request Request) (Resp
 		c.recordAudit(ctx, request, mismatch, facts, started)
 		return mismatch, metadata, errors.New("helper response correlation or version mismatch")
 	}
-	if response.OK && request.Operation == OperationSSHRecoveryObserve && !ValidSSHRecoveryResult(*request.SSHRecoveryObserve, response.SSHRecovery, c.now()) {
+	if response.OK && request.Operation == OperationSSHRecoveryObserve && !canonical.ValidSSHRecoveryResult(*request.SSHRecoveryObserve, response.SSHRecovery, c.now()) {
 		invalid := responseError(request, CodeValidationFailed, "ssh_recovery_projection_invalid")
 		c.recordAudit(ctx, request, invalid, facts, started)
 		return invalid, metadata, errors.New("helper SSH recovery projection is invalid")
@@ -197,7 +198,7 @@ func (c *Client) negotiate(ctx context.Context, instanceID string) (*Capabilitie
 		Operation:       OperationCapabilities,
 		Capabilities:    &CapabilitiesRequest{},
 	}
-	invokeCtx, cancel := context.WithTimeout(ctx, timeoutFor(OperationCapabilities))
+	invokeCtx, cancel := context.WithTimeout(ctx, TimeoutFor(OperationCapabilities))
 	defer cancel()
 	response, facts, err := c.invoker.Invoke(invokeCtx, request)
 	if err != nil {
@@ -243,7 +244,8 @@ func responseError(request Request, code ErrorCode, reason string) Response {
 	}
 }
 
-func timeoutFor(operation Operation) time.Duration {
+// TimeoutFor is shared by the client and the composition's broker adapter.
+func TimeoutFor(operation Operation) time.Duration {
 	switch operation {
 	case OperationNFTApply, OperationNginxInstall, OperationNginxSwitch, OperationNginxReload:
 		return 60 * time.Second

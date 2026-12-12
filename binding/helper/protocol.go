@@ -1,12 +1,10 @@
-// Package helper defines the versioned, typed trust boundary between the
-// server-protection component and its optional privileged helper process.
-// It intentionally has no HTTP types and exposes no command-string API.
+// Package helper implements Server Protection's typed client and execution
+// behind the embedding application's authenticated broker and admitted root.
 package helper
 
-import canonical "github.com/AviaryDevs/solovey-component-server-protection/service/helpercontract"
-
 import (
-	"bytes"
+	"crypto/sha256"
+	"encoding/hex"
 	"errors"
 	"fmt"
 	"io"
@@ -17,6 +15,7 @@ import (
 	"strings"
 	"time"
 
+	canonical "github.com/AviaryDevs/solovey-component-server-protection/service/helpercontract"
 	nftables "github.com/AviaryDevs/solovey-platform/network/nftadapter"
 )
 
@@ -33,26 +32,16 @@ const (
 	MaxArtifactBytes         = canonical.MaxArtifactBytes
 )
 
-type boundedBuffer struct {
-	buffer    bytes.Buffer
-	limit     int
-	truncated bool
+// ManagedRoot is supplied by the deployment owner. Both resolvers must
+// recheck the admitted root and reject paths outside it. ResolveNoSymlink
+// additionally rejects every symlinked segment of the requested path.
+type ManagedRoot interface {
+	nftables.ManagedRoot
+	ResolveNoSymlink(relative string, mustExist bool) (string, error)
 }
 
-func (b *boundedBuffer) Write(value []byte) (int, error) {
-	original := len(value)
-	remaining := b.limit - b.buffer.Len()
-	if remaining <= 0 {
-		b.truncated = b.truncated || original > 0
-		return original, nil
-	}
-	if len(value) > remaining {
-		value = value[:remaining]
-		b.truncated = true
-	}
-	_, _ = b.buffer.Write(value)
-	return original, nil
-}
+// ErrManagedPathForbidden classifies a rejected managed-root resolution.
+var ErrManagedPathForbidden = errors.New("managed path is forbidden")
 
 type Operation = canonical.Operation
 
@@ -88,6 +77,15 @@ const (
 )
 
 type Request = canonical.Request
+
+type Correlation = canonical.Correlation
+type NFTExecutor = nftables.NFTExecutor
+type NFTValidateRequest = canonical.NFTValidateRequest
+type NFTObserveRequest = canonical.NFTObserveRequest
+type NFTApplyRequest = canonical.NFTApplyRequest
+type NFTRollbackRequest = canonical.NFTRollbackRequest
+type NFTResult = canonical.NFTResult
+type NFTSupport = canonical.NFTSupport
 
 type CapabilitiesRequest = canonical.CapabilitiesRequest
 
@@ -152,7 +150,15 @@ func ValidateRequest(r Request, root ManagedRoot) error {
 	if err := r.ValidateShape(); err != nil {
 		return err
 	}
+	if root == nil || root.Path() == "" {
+		return fmt.Errorf("%w: managed root is not initialized", ErrManagedPathForbidden)
+	}
 	return validatePayload(r, root)
+}
+
+func sha256Hex(data []byte) string {
+	sum := sha256.Sum256(data)
+	return hex.EncodeToString(sum[:])
 }
 
 func validatePayload(r Request, root ManagedRoot) error {
