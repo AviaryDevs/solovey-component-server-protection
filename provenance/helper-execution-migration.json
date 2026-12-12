@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "panelBase": "532a23d842d06ddd93753bbe0cff6758d902da0d",
+  "history": "fadc8f29d17b1b56242d900a7c247e1fb88b0c3a",
+  "relocation": "5379248b1ef12afb0c6c536bc4d13927ede5e09d",
+  "adapted": {
+    "binding/helper/client.go": "7f9a8ccfb6073b39694cea81eb4287ada644fef13e6b64ffb35f88cc87c925a5",
+    "binding/helper/engine.go": "206095904b569e47f3c75a6470ab7412627de129fe7d2fe01abf6e4fc20ffa74",
+    "binding/helper/helper_test.go": "5241b33e260361b332337f6c75d66a8e33649d2e049fbe4fd3726c51bd11489e",
+    "binding/helper/listener_owner_security_test.go": "0936d622cf8a26ef1602afb69790eda675673c7cb8b53c7a293d8609f4486623",
+    "binding/helper/network_adapter_test.go": "36a041a9d4e02cfd47f8ba9a71d80d997fedd1e5674970d3b38b309f37f7d032",
+    "binding/helper/nginx_backend_test.go": "a1d64ead173d5daa181617ee1ccfbb3a0531742d823e29fb46d738cd7a90d421",
+    "binding/helper/nginx_listener_linux.go": "476932d045b284a2974ebd3904c3a3d381c620532cead1e0b850f2fdd16540a7",
+    "binding/helper/protocol.go": "035894345631b5c3848a6588fab89200db9fe6543a3ce0650e90d57dafe95dc1",
+    "binding/helper/test_doubles_test.go": "b24522a4c0b806f1eb049cacc05d2118c3d0944224703f98dc488e1ad670719f"
+  },
+  "authored": {
+    "binding/helper/root_test.go": "0e1d93f432f171f144fe16c5dd1d13991ca2ac72ee7a07dcb1fb26469ebad282"
+  }
+}

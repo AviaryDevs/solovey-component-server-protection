@@ -13,6 +13,7 @@ assert.ok((process.env.GOFLAGS??'').split(/\s+/).every(flag=>!flag||flag==='-mod
 const projection='.github/solovey-sources.json'
 const transitionFile='provenance/module-path-transition.json'
 const persistenceFile='provenance/persistence-migration.json'
+const executionFile='provenance/helper-execution-migration.json'
 const {version,references,registryProjectionSHA256}=JSON.parse(fs.readFileSync(path.join(root,projection)))
 assert.equal(version,1)
 assert.equal(hash(JSON.stringify({version,references})),registryProjectionSHA256)
@@ -48,7 +49,7 @@ const reviewed=JSON.parse(fs.readFileSync(path.join(root,transitionFile)))
 assert.deepEqual(Object.keys(reviewed).sort(),['authoredFiles','version'])
 assert.equal(reviewed.version,1)
 assert.deepEqual(Object.keys(reviewed.authoredFiles).sort(),['.github/workflows/source.yml','README.md','architecture/source_test.go','go.mod','go.sum','scripts/check-frontend.mjs','scripts/check-source.mjs'])
-const checked=new Set(['SOURCE_PROVENANCE.json',projection,transitionFile,persistenceFile])
+const checked=new Set(['SOURCE_PROVENANCE.json',projection,transitionFile,persistenceFile,executionFile])
 function verify(name,expected){
  assert.ok(name&&!name.includes('..')&&!path.isAbsolute(name))
  const bytes=fs.readFileSync(path.join(root,name))
@@ -100,6 +101,30 @@ for (const name of moved) {
  checked.add(name)
 }
 for(const name of Object.keys(persistence.adapted))assert.ok(moved.includes(name)&&!persistence.panelIntegration.includes(name),'unreviewed persistence adaptation: '+name)
+const execution=JSON.parse(fs.readFileSync(path.join(root,executionFile)))
+assert.deepEqual(Object.keys(execution).sort(),['adapted','authored','history','panelBase','relocation','version'])
+assert.equal(execution.version,1)
+assert.equal(execution.panelBase,'532a23d842d06ddd93753bbe0cff6758d902da0d')
+assert.equal(execution.history,'fadc8f29d17b1b56242d900a7c247e1fb88b0c3a')
+assert.equal(execution.relocation,'5379248b1ef12afb0c6c536bc4d13927ede5e09d')
+git(['merge-base','--is-ancestor',execution.history,execution.relocation])
+git(['merge-base','--is-ancestor',execution.relocation,'HEAD'])
+const helperFiles=git(['ls-tree','-r','--name-only',execution.relocation,'--','binding/helper']).split('\n')
+assert.equal(helperFiles.length,14)
+for (const name of helperFiles) {
+ const original=name.replace(/^binding\/helper\//,'components/server-protection/service/helper/')
+ assert.equal(git(['rev-parse',execution.relocation+':'+name]),git(['rev-parse',execution.history+':'+original]),'helper relocation drift: '+name)
+ const old=execFileSync('git',['show',execution.relocation+':'+name],{cwd:root})
+ assert.equal(hash(fs.readFileSync(path.join(root,name))),execution.adapted[name]??hash(old),'helper source drift: '+name)
+ assert.ok(!checked.has(name),'duplicate source mapping: '+name)
+ checked.add(name)
+}
+for (const name of Object.keys(execution.adapted)) assert.ok(helperFiles.includes(name),'unreviewed helper adaptation: '+name)
+assert.deepEqual(Object.keys(execution.authored),['binding/helper/root_test.go'])
+for (const [name,expected] of Object.entries(execution.authored)) {
+ assert.equal(hash(fs.readFileSync(path.join(root,name))),expected,'helper fixture drift: '+name)
+ checked.add(name)
+}
 const tracked=git(['ls-files','-z']).split('\0').filter(Boolean)
 assert.deepEqual([...checked].sort(),[...tracked].sort(),'every tracked file needs a reviewed source identity')
 assert.ok(!tracked.some(name=>name.includes('node_modules/')||name.startsWith('.frontend-check/')||name.startsWith('components/')),'generated or retired Product source included')

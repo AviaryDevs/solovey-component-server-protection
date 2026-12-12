@@ -16,11 +16,19 @@ const (
 	hostModule    = "github.com/AviaryDevs/solovey-host"
 	nftAdapter    = "github.com/AviaryDevs/solovey-platform/network/nftadapter"
 	planner       = "github.com/AviaryDevs/solovey-runtime/network/planner"
+	helperBinding = featureModule + "/binding/helper"
+	helperEngine  = "binding/helper/engine.go"
+	helperRequest = "binding/helper/protocol.go"
+	nginxBackend  = "binding/helper/nginx_backend.go"
+	nginxIdentity = "binding/helper/nginx_identity_unix.go"
 )
 
-// The component owns only its artifact directory and its feature SQL. The
-// composition still admits the root and database generation before use.
+// The application still admits the managed root and DB generation. Policy
+// and workflows do not import the broker-side execution binding.
 func approvedOwnerImport(relative, imported string) bool {
+	if imported == helperBinding {
+		return false
+	}
 	if !strings.Contains(imported, ".") || imported == featureModule || strings.HasPrefix(imported, featureModule+"/") || imported == hostModule || strings.HasPrefix(imported, hostModule+"/") || imported == "golang.org/x/sys/windows" {
 		return true
 	}
@@ -30,9 +38,13 @@ func approvedOwnerImport(relative, imported string) bool {
 	case "github.com/mattn/go-sqlite3":
 		return relative == "service/backendstore/admission.go" || relative == "service/repository/durable_transition.go"
 	case nftAdapter:
-		return relative == "service/artifacts/operations.go"
+		return relative == "service/artifacts/operations.go" || relative == helperEngine || relative == helperRequest
 	case planner:
 		return relative == "service/artifacts/recovery.go"
+	case "github.com/AviaryDevs/solovey-platform/executableobject", "github.com/AviaryDevs/solovey-platform/processevidence":
+		return relative == nginxBackend
+	case "github.com/AviaryDevs/solovey-platform/listenerevidence":
+		return relative == "binding/helper/nginx_listener_linux.go"
 	}
 	return false
 }
@@ -47,6 +59,10 @@ var artifactOSSelectors = map[string]string{
 	"service/artifacts/root_identity_other.go":      "FileMode",
 	"service/artifacts/storage.go":                  "Chmod CreateTemp ErrNotExist Lstat MkdirAll ModeSymlink Open ReadFile Remove RemoveAll Rename Stat",
 	"service/artifacts/storage_durability_linux.go": "Open",
+	helperEngine:  "Open",
+	nginxBackend:  "Chmod CreateTemp ErrNotExist File Lstat MkdirAll ModeSymlink Open ReadFile Readlink Remove RemoveAll Rename Stat Symlink",
+	nginxIdentity: "FileInfo",
+	"binding/helper/nginx_identity_windows.go": "FileInfo",
 }
 
 func allowedArtifactOSSelector(relative, member string) bool {
@@ -83,7 +99,7 @@ func TestFeatureHasNoPrivateProductOrExecutionOwner(t *testing.T) {
 			if !approvedOwnerImport(relative, imported) {
 				t.Errorf("%s imports unapproved module %s", relative, imported)
 			}
-			if imported == "os/exec" || imported == "unsafe" || strings.HasPrefix(imported, "database/") || strings.HasPrefix(imported, "net/http") {
+			if imported == "os/exec" && relative != nginxBackend || imported == "unsafe" || strings.HasPrefix(imported, "database/") || strings.HasPrefix(imported, "net/http") {
 				t.Errorf("%s imports execution/storage owner %s", relative, imported)
 			}
 			if imported == "io/fs" && relative != "service/fronting/reconcile_v2.go" && relative != "service/artifacts/orphans.go" {
@@ -92,7 +108,7 @@ func TestFeatureHasNoPrivateProductOrExecutionOwner(t *testing.T) {
 			if imported == "os" && relative != "service/operations/manager.go" && relative != "service/operations/pid_unix.go" && artifactOSSelectors[relative] == "" {
 				t.Errorf("%s imports filesystem authority", relative)
 			}
-			if imported == "syscall" && relative != "service/operations/pid_unix.go" && relative != "service/artifacts/root_identity_linux.go" {
+			if imported == "syscall" && relative != "service/operations/pid_unix.go" && relative != "service/artifacts/root_identity_linux.go" && relative != nginxIdentity {
 				t.Errorf("%s imports syscall authority", relative)
 			}
 			if imported == "golang.org/x/sys/windows" && relative != "service/operations/pid_windows.go" {
@@ -101,7 +117,7 @@ func TestFeatureHasNoPrivateProductOrExecutionOwner(t *testing.T) {
 			if (imported == nftAdapter || imported == planner) && (item.Name == nil || item.Name.Name == "." || item.Name.Name == "_") {
 				t.Errorf("%s must give %s an explicit package alias", relative, imported)
 			}
-			if (imported == "os" || imported == "syscall" || imported == "io/fs" || imported == "net" || imported == "golang.org/x/sys/windows") && item.Name != nil && item.Name.Name == "." {
+			if (imported == "os" || imported == "os/exec" || imported == "syscall" || imported == "io/fs" || imported == "net" || imported == "golang.org/x/sys/windows") && item.Name != nil && item.Name.Name == "." {
 				t.Errorf("%s cannot dot import %s", relative, imported)
 			}
 			alias := filepath.Base(imported)
@@ -143,10 +159,19 @@ func TestFeatureHasNoPrivateProductOrExecutionOwner(t *testing.T) {
 				allowed = selector.Sel.Name == "ErrNotExist" || selector.Sel.Name == "DirEntry" && relative == "service/artifacts/orphans.go"
 			case "os":
 				allowed = selector.Sel.Name == "Getpid" && relative == "service/operations/manager.go" || (selector.Sel.Name == "FindProcess" || selector.Sel.Name == "ErrProcessDone") && relative == "service/operations/pid_unix.go" || allowedArtifactOSSelector(relative, selector.Sel.Name)
+			case "os/exec":
+				allowed = relative == nginxBackend && selector.Sel.Name == "CommandContext"
 			case "syscall":
-				allowed = relative == "service/operations/pid_unix.go" && (selector.Sel.Name == "Signal" || selector.Sel.Name == "EPERM" || selector.Sel.Name == "ESRCH") || relative == "service/artifacts/root_identity_linux.go" && selector.Sel.Name == "Stat_t"
+				allowed = relative == "service/operations/pid_unix.go" && (selector.Sel.Name == "Signal" || selector.Sel.Name == "EPERM" || selector.Sel.Name == "ESRCH") || (relative == "service/artifacts/root_identity_linux.go" || relative == nginxIdentity) && selector.Sel.Name == "Stat_t"
 			case nftAdapter:
-				allowed = selector.Sel.Name == "DeleteOwnedTableCandidate"
+				switch relative {
+				case helperEngine:
+					allowed = strings.Contains("|Engine|NewEngine|NewEngineWithExecutor|", "|"+selector.Sel.Name+"|")
+				case helperRequest:
+					allowed = strings.Contains("|ManagedRoot|NFTExecutor|ValidateApplyRequest|ValidateRequest|ValidateRollbackRequest|", "|"+selector.Sel.Name+"|")
+				default:
+					allowed = selector.Sel.Name == "DeleteOwnedTableCandidate"
+				}
 			case planner:
 				allowed = selector.Sel.Name == "ProtectionFamily" || selector.Sel.Name == "ProtectionTable"
 			case "golang.org/x/sys/windows":
@@ -162,5 +187,17 @@ func TestFeatureHasNoPrivateProductOrExecutionOwner(t *testing.T) {
 		return nil
 	}); err != nil {
 		t.Fatal(err)
+	}
+}
+
+func TestExecutionBindingIsNotAWorkflowOrPanelDependency(t *testing.T) {
+	const panelPrivate = "github.com/AviaryDevs/solovey-ui" + "/internal/ops/sshbroker"
+	for _, imported := range []string{helperBinding, nftAdapter, panelPrivate, "github.com/AviaryDevs/solovey-backend/storage/model"} {
+		if approvedOwnerImport("service/fronting/workflow_v2.go", imported) {
+			t.Errorf("workflow can import %s", imported)
+		}
+	}
+	if approvedOwnerImport(helperEngine, panelPrivate) || !approvedOwnerImport(helperEngine, nftAdapter) {
+		t.Fatal("typed execution adapter must use Platform, not the composition's private broker")
 	}
 }
